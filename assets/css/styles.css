@@ -27,7 +27,7 @@
   --font-body: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
 
   --container-max: 1220px;
-  --topbar-height: 36px;
+  --topbar-height: 0px;
   --header-height: 82px;
   --space-xl: 4.5rem;
   --space-2xl: 6rem;
@@ -688,88 +688,158 @@ p {
 }
 
 /* ==========================================================================
-   Hero Editorial com Logo Oficial + Acolhimento Sereno (Yuki Enatori × Ever)
+   Hero Sticky Full-Bleed com Animação no Scroll, Logo CD e 1 Botão à Esquerda
    ========================================================================== */
-.hero-salon {
+.hero-ever-scroll {
   position: relative;
-  min-height: min(690px, calc(100vh - var(--header-height) - var(--topbar-height)));
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
+  height: 180vh;
+  min-height: 1080px;
+  max-height: 1580px;
   background-color: var(--ivory);
 }
 
-.hero-salon-bg {
+.hero-ever-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  min-height: 580px;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-ever-bg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center;
-  transform: scale(1.03);
-  animation: heroBreath 18s ease-in-out infinite alternate;
+  transform: scale(var(--hero-scale, 1.03));
+  transition: transform 0.25s ease-out;
 }
 
-@keyframes heroBreath {
-  from { transform: scale(1.02); }
-  to { transform: scale(1.07); }
-}
-
-.hero-salon-scrim {
+.hero-ever-scrim {
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    180deg,
-    rgba(64, 48, 16, 0.44) 0%,
-    rgba(78, 58, 18, 0.48) 55%,
-    rgba(110, 82, 22, 0.62) 100%
+    90deg,
+    rgba(64, 48, 16, 0.62) 0%,
+    rgba(64, 48, 16, 0.36) 58%,
+    rgba(110, 82, 22, var(--hero-fade, 0.34)) 100%
   );
   pointer-events: none;
 }
 
-.hero-salon-content {
+.hero-ever-stage {
   position: relative;
   z-index: 2;
-  max-width: 780px;
-  padding: 4.5rem 2rem;
-  text-align: center;
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 2rem 0 clamp(2rem, 6vw, 5.5rem);
   color: var(--white);
+}
+
+.hero-ever-headline {
+  max-width: 660px;
+  text-align: left;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  opacity: var(--hero-headline-opacity, 1);
+  transform: translateY(var(--hero-headline-y, 0px));
 }
 
 .hero-logo-crest {
   width: 82px;
   height: 82px;
   object-fit: contain;
-  margin: 0 auto 1.6rem;
-  box-shadow: 0 14px 36px rgba(44, 36, 22, 0.25);
+  margin: 0 0 1.5rem 0;
+  box-shadow: 0 14px 36px rgba(44, 36, 22, 0.28);
   border-radius: 50%;
 }
 
-.hero-salon-content .eyebrow {
-  color: var(--champagne);
-  margin-bottom: 0.9rem;
-}
-
-.hero-salon-content h1 {
+.hero-ever-headline h1 {
   color: var(--white);
-  margin-bottom: 1.2rem;
-  text-shadow: 0 4px 28px rgba(44, 36, 22, 0.35);
+  font-size: clamp(2.45rem, 5.4vw, 4.75rem);
+  line-height: 1.08;
+  margin-bottom: 1.15rem;
+  text-shadow: 0 4px 30px rgba(44, 36, 22, 0.35);
 }
 
-.hero-salon-content p {
+.hero-ever-headline p {
   color: rgba(255, 255, 255, 0.92);
-  font-size: 1rem;
+  font-size: 1.02rem;
   line-height: 1.82;
-  max-width: 600px;
-  margin: 0 auto 2.3rem;
+  max-width: 520px;
+  margin: 0 0 2.2rem 0;
 }
 
-.hero-cta-row {
+.hero-ever-quote {
+  position: absolute;
+  inset: 0;
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: center;
   justify-content: center;
-  gap: 1rem 1.25rem;
+  text-align: center;
+  padding: 0 2rem;
+  opacity: var(--hero-quote-opacity, 0);
+  transform: translateY(var(--hero-quote-y, 26px));
+  pointer-events: none;
+}
+
+.hero-ever-quote blockquote {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: clamp(1.7rem, 3.6vw, 2.9rem);
+  line-height: 1.32;
+  color: var(--white);
+  max-width: 720px;
+  text-shadow: 0 4px 28px rgba(44, 36, 22, 0.42);
+}
+
+.hero-ever-quote cite {
+  display: block;
+  margin-top: 1.25rem;
+  font-family: var(--font-body);
+  font-style: normal;
+  font-size: 0.66rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--champagne);
+}
+
+.scroll-cue {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  text-align: center;
+  font-size: 0.62rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.9);
+  transition: opacity 0.35s ease;
+  opacity: var(--hero-headline-opacity, 1);
+  pointer-events: none;
+}
+
+.scroll-cue::after {
+  content: "";
+  display: block;
+  width: 1px;
+  height: 28px;
+  background-color: rgba(255, 255, 255, 0.72);
+  margin: 0.55rem auto 0;
+  animation: cuePulse 2.2s ease-in-out infinite;
+}
+
+@keyframes cuePulse {
+  0%, 100% { transform: scaleY(0.65); opacity: 0.55; transform-origin: top; }
+  50% { transform: scaleY(1); opacity: 1; transform-origin: top; }
 }
 
 /* Marquee editorial ultra-lento (inspirado em Ever) */
@@ -1924,7 +1994,7 @@ textarea.form-control {
     transform: none;
     transition: none;
   }
-  .hero-salon-bg, .marquee-track {
+  .marquee-track, .scroll-cue::after {
     animation: none;
   }
   html { scroll-behavior: auto; }
@@ -1993,9 +2063,9 @@ textarea.form-control {
   .brand-sub { font-size: 0.48rem; letter-spacing: 0.18em; }
   .nav-cta { display: none; }
 
-  .hero-salon { min-height: 520px; }
+  .hero-ever-scroll { height: 155vh; min-height: 920px; }
+  .hero-ever-stage { padding: 0 1.35rem; }
   .hero-logo-crest { width: 68px; height: 68px; }
-  .hero-salon-content { padding: 3.5rem 1.25rem; }
 
   .section-header-split {
     flex-direction: column;

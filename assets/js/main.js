@@ -161,11 +161,11 @@
       scrollProgress.style.width = Math.min(100, Math.max(0, (y / maxScroll) * 100)) + "%";
     }
 
-    if (heroScroll && siteHeader) {
-      const heroEnd = heroScroll.offsetHeight - window.innerHeight * 0.2;
-      const isOverHero = y < heroEnd - 80;
-      siteHeader.classList.toggle("is-transparent", isOverHero);
-      siteHeader.classList.toggle("is-scrolled", !isOverHero);
+    if (heroScroll) {
+      if (siteHeader) {
+        siteHeader.classList.remove("is-transparent");
+        siteHeader.classList.toggle("is-scrolled", y > 24);
+      }
 
       const progress = Math.min(1, Math.max(0, y / Math.max(1, heroScroll.offsetHeight - window.innerHeight)));
       const headOpacity = Math.max(0, 1 - progress * 2.1);
