@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Casa Dourada — Salão de Beleza Feminino em Maputo, Moçambique</title>
-  <meta name="description" content="Casa Dourada é um salão de beleza feminino na Polana Cimento, Maputo. Cuidado capilar, estética facial, olhar, bem-estar, unhas e maquilhagem num espaço sereno em branco e dourado.">
+  <title>Casa Dourada — Beleza em Cada Detalhe · Maputo</title>
+  <meta name="description" content="Casa Dourada é um salão de beleza feminino em Maputo, Moçambique. Descubra o cuidado discreto em cabelo, rosto, olhar, bem-estar, unhas e maquilhagem.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Marcellus&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -14,274 +14,244 @@
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <a href="#conteudo-principal" class="skip-link">Saltar para o conteúdo</a>
 
-  <div class="announcement-bar">
-    Atendimento exclusivo por marcação na Polana Cimento, Maputo · +258 84 312 0890
+  <!-- Cortina inicial editorial -->
+  <div class="ever-preloader" id="everPreloader" aria-hidden="true">
+    <span class="preloader-wordmark">Casa Dourada</span>
+    <span class="preloader-track"><span class="preloader-bar"></span></span>
   </div>
 
-  <header class="site-header" id="siteHeader">
-    <div class="container header-inner">
-      <a href="index.html" class="brand" aria-label="Casa Dourada — Página inicial">
-        <span class="brand-name">Casa Dourada</span>
-        <span class="brand-sub">Ateliê de Beleza · Maputo</span>
-      </a>
-
-      <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">Menu</button>
-
-      <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
-        <a href="index.html" class="nav-link active" aria-current="page">Início</a>
-        <a href="servicos.html" class="nav-link">Serviços</a>
-        <a href="sobre.html" class="nav-link">Sobre</a>
-        <a href="galeria.html" class="nav-link">Galeria</a>
-        <a href="marcacoes.html" class="nav-link nav-link-cta">Marcações</a>
-      </nav>
+  <!-- Cabeçalho minimalista de 3 zonas (zero ícones) -->
+  <header class="site-header is-transparent" id="siteHeader">
+    <div class="header-grid">
+      <div class="header-left">
+        <button type="button" class="header-btn" id="menuOpenBtn" aria-expanded="false" aria-controls="menuOverlay">Menu</button>
+      </div>
+      <a href="index.html" class="header-brand" aria-label="Casa Dourada — Página inicial">Casa Dourada</a>
+      <div class="header-right">
+        <a href="marcacoes.html" class="header-cta">Marcações</a>
+      </div>
     </div>
   </header>
 
-  <main id="conteudo-principal">
-    <!-- Hero Sobreposto Split (inspirado em Altitude Salon) -->
-    <section class="hero-altitude" id="heroSlider" aria-label="Destaques da Casa Dourada">
-      <div class="hero-backdrop" aria-hidden="true"></div>
-
-      <div class="container">
-        <div class="hero-card-wrap">
-          <div class="hero-split-card">
-            <div class="hero-monogram" aria-hidden="true">
-              <span class="hero-monogram-letters">CD</span>
-              <span class="hero-monogram-label">Maputo</span>
-            </div>
-
-            <div class="hero-panel-left">
-              <div class="hero-slides-text">
-                <div class="hero-slide-copy is-active" data-slide="0">
-                  <span class="eyebrow">Polana Cimento, Maputo</span>
-                  <h1><em>Eleve</em> a Sua Beleza Natural</h1>
-                  <p>Cada mulher merece um momento de cuidado sereno, luminoso e feito à sua medida em Moçambique.</p>
-                  <a href="marcacoes.html" class="btn btn-gold" id="heroBookBtn">Fazer Marcação</a>
-                </div>
-
-                <div class="hero-slide-copy" data-slide="1">
-                  <span class="eyebrow">Cabelo e Penteados</span>
-                  <h1>Textura <em>Viva</em> e Luz Quente</h1>
-                  <p>Tranças leves sem tensão, cortes cuidados e mechas suaves pensadas para o clima de Maputo.</p>
-                  <a href="servicos.html?pilar=cabelo" class="btn btn-gold">Ver Serviços</a>
-                </div>
-
-                <div class="hero-slide-copy" data-slide="2">
-                  <span class="eyebrow">Rosto e Bem-Estar</span>
-                  <h1>Calma para <em>Respirar</em> e Renovar</h1>
-                  <p>Rituais faciais iluminadores, massagem craniana morna e maquilhagem para ocasiões especiais.</p>
-                  <a href="servicos.html?pilar=rosto" class="btn btn-gold">Descobrir Rituais</a>
-                </div>
-              </div>
-            </div>
-
-            <div class="hero-panel-right">
-              <img src="assets/images/service-makeup.jpg" alt="Mulher moçambicana radiante com maquilhagem luminosa em branco e dourado" class="hero-slide-img is-active" data-slide="0">
-              <img src="assets/images/service-color.jpg" alt="Ondas suaves com mechas quentes em tom mel dourado" class="hero-slide-img" data-slide="1">
-              <img src="assets/images/service-scalp-spa.jpg" alt="Massagem relaxante no couro cabeludo em ambiente branco e dourado" class="hero-slide-img" data-slide="2">
-            </div>
-          </div>
-
-          <div class="hero-controls" role="tablist" aria-label="Selecionar destaque">
-            <button type="button" class="hero-tab is-active" data-goto="0" role="tab" aria-selected="true">
-              <span class="hero-tab-num">01</span>
-              <span class="hero-tab-label">O Ateliê</span>
-              <span class="hero-tab-track"><span class="hero-tab-fill"></span></span>
-            </button>
-            <button type="button" class="hero-tab" data-goto="1" role="tab" aria-selected="false">
-              <span class="hero-tab-num">02</span>
-              <span class="hero-tab-label">Cabelo</span>
-              <span class="hero-tab-track"><span class="hero-tab-fill"></span></span>
-            </button>
-            <button type="button" class="hero-tab" data-goto="2" role="tab" aria-selected="false">
-              <span class="hero-tab-num">03</span>
-              <span class="hero-tab-label">Bem-Estar</span>
-              <span class="hero-tab-track"><span class="hero-tab-fill"></span></span>
-            </button>
+  <!-- Menu Overlay em Ecrã Inteiro (Dourado Antigo e Branco) -->
+  <div class="menu-overlay" id="menuOverlay" role="dialog" aria-modal="true" aria-label="Menu de navegação" aria-hidden="true">
+    <div class="menu-overlay-top">
+      <button type="button" class="menu-overlay-close" id="menuCloseBtn">Fechar</button>
+      <span class="menu-overlay-brand">Casa Dourada</span>
+      <a href="marcacoes.html" class="menu-overlay-close">Reservar</a>
+    </div>
+    <div class="menu-overlay-body">
+      <div>
+        <span class="overlay-label">Navegação</span>
+        <p class="overlay-title">MENU</p>
+        <ul class="overlay-pages">
+          <li><a href="index.html">/ Início</a></li>
+          <li><a href="servicos.html">/ Serviços</a></li>
+          <li><a href="sobre.html">/ Sobre</a></li>
+          <li><a href="galeria.html">/ Galeria</a></li>
+          <li><a href="marcacoes.html">/ Marcações</a></li>
+        </ul>
+        <div class="overlay-booking-box">
+          <span class="overlay-label">Atendimento em Maputo</span>
+          <p>Av. Julius Nyerere, 1140 — Polana Cimento</p>
+          <p>+258 84 312 0890 · reservas@casadourada.co.mz</p>
+          <div style="margin-top: 1rem;">
+            <a href="marcacoes.html" class="btn btn-white"><span>Marcar Visita</span></a>
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- Faixa Editorial Deslizante -->
-    <div class="marquee-band" aria-label="Destaques de serviços">
-      <div class="marquee-track">
-        <div class="marquee-group">
-          <span class="marquee-item">Tranças e Penteados</span><span class="marquee-sep" aria-hidden="true"></span>
-          <span class="marquee-item">Corte e Hidratação Capilar</span><span class="marquee-sep" aria-hidden="true"></span>
-          <span class="marquee-item">Coloração e Mechas Luminosas</span><span class="marquee-sep" aria-hidden="true"></span>
-          <span class="marquee-item">Escova Modelada e Definição</span><span class="marquee-sep" aria-hidden="true"></span>
-          <span class="marquee-item">Tratamento Facial Luminoso</span><span class="marquee-sep" aria-hidden="true"></span>
-          <span class="marquee-item">Sobrancelhas e Pestanas</span><span class="marquee-sep" aria-hidden="true"></span>
-          <span class="marquee-item">Massagem de Couro Cabeludo</span><span class="marquee-sep" aria-hidden="true"></span>
-          <span class="marquee-item">Depilação com Cera Morna</span><span class="marquee-sep" aria-hidden="true"></span>
-          <span class="marquee-item">Manicure e Pedicure Dourada</span><span class="marquee-sep" aria-hidden="true"></span>
-          <span class="marquee-item">Maquilhagem para Eventos</span><span class="marquee-sep" aria-hidden="true"></span>
-        </div>
-        <div class="marquee-group" aria-hidden="true">
-          <span class="marquee-item">Tranças e Penteados</span><span class="marquee-sep"></span>
-          <span class="marquee-item">Corte e Hidratação Capilar</span><span class="marquee-sep"></span>
-          <span class="marquee-item">Coloração e Mechas Luminosas</span><span class="marquee-sep"></span>
-          <span class="marquee-item">Escova Modelada e Definição</span><span class="marquee-sep"></span>
-          <span class="marquee-item">Tratamento Facial Luminoso</span><span class="marquee-sep"></span>
-          <span class="marquee-item">Sobrancelhas e Pestanas</span><span class="marquee-sep"></span>
-          <span class="marquee-item">Massagem de Couro Cabeludo</span><span class="marquee-sep"></span>
-          <span class="marquee-item">Depilação com Cera Morna</span><span class="marquee-sep"></span>
-          <span class="marquee-item">Manicure e Pedicure Dourada</span><span class="marquee-sep"></span>
-          <span class="marquee-item">Maquilhagem para Eventos</span><span class="marquee-sep"></span>
-        </div>
+      <div>
+        <span class="overlay-label">Nossos Serviços</span>
+        <ul class="overlay-directory">
+          <li class="overlay-dir-row"><a href="servicos.html#trancas-penteados"><span class="overlay-dir-num">001</span><span class="overlay-dir-name">Tranças e Penteados</span><span class="overlay-dir-cat">Cabelo</span></a></li>
+          <li class="overlay-dir-row"><a href="servicos.html#corte-hidratacao"><span class="overlay-dir-num">002</span><span class="overlay-dir-name">Corte e Hidratação Capilar</span><span class="overlay-dir-cat">Cabelo</span></a></li>
+          <li class="overlay-dir-row"><a href="servicos.html#coloracao-mechas"><span class="overlay-dir-num">003</span><span class="overlay-dir-name">Coloração e Mechas Luminosas</span><span class="overlay-dir-cat">Cabelo</span></a></li>
+          <li class="overlay-dir-row"><a href="servicos.html#escova-definicao"><span class="overlay-dir-num">004</span><span class="overlay-dir-name">Escova Modelada e Definição</span><span class="overlay-dir-cat">Cabelo</span></a></li>
+          <li class="overlay-dir-row"><a href="servicos.html#tratamento-facial"><span class="overlay-dir-num">005</span><span class="overlay-dir-name">Tratamento Facial Luminoso</span><span class="overlay-dir-cat">Rosto</span></a></li>
+          <li class="overlay-dir-row"><a href="servicos.html#sobrancelhas-pestanas"><span class="overlay-dir-num">006</span><span class="overlay-dir-name">Design de Sobrancelhas e Pestanas</span><span class="overlay-dir-cat">Olhar</span></a></li>
+          <li class="overlay-dir-row"><a href="servicos.html#massagem-couro-cabeludo"><span class="overlay-dir-num">007</span><span class="overlay-dir-name">Massagem de Couro Cabeludo</span><span class="overlay-dir-cat">Bem-Estar</span></a></li>
+          <li class="overlay-dir-row"><a href="servicos.html#depilacao-cera"><span class="overlay-dir-num">008</span><span class="overlay-dir-name">Depilação com Cera Morna</span><span class="overlay-dir-cat">Estética</span></a></li>
+          <li class="overlay-dir-row"><a href="servicos.html#manicure-pedicure"><span class="overlay-dir-num">009</span><span class="overlay-dir-name">Manicure e Pedicure Dourada</span><span class="overlay-dir-cat">Unhas</span></a></li>
+          <li class="overlay-dir-row"><a href="servicos.html#maquilhagem-eventos"><span class="overlay-dir-num">010</span><span class="overlay-dir-name">Maquilhagem para Eventos</span><span class="overlay-dir-cat">Maquilhagem</span></a></li>
+        </ul>
       </div>
     </div>
+  </div>
 
-    <!-- A Primeira Visita (inspirado em The New Guest Experience) -->
-    <section class="section">
-      <div class="container">
-        <div class="section-header section-header-center reveal">
-          <span class="eyebrow">Acolhimento</span>
-          <h2>A Primeira <em>Experiência</em></h2>
-        </div>
+  <main id="conteudo-principal">
+    <!-- Hero Sticky Full-Bleed com transição de citação no scroll -->
+    <section class="hero-ever-scroll" id="heroEverScroll" aria-label="Introdução Casa Dourada">
+      <div class="hero-ever-sticky">
+        <img src="assets/images/hero-salon.jpg" alt="Interior luminoso da Casa Dourada em Maputo com espelhos dourados" class="hero-ever-bg">
+        <div class="hero-ever-scrim" aria-hidden="true"></div>
 
-        <div class="journey-grid">
-          <article class="journey-card reveal reveal-delay-1">
-            <span class="journey-num">01</span>
-            <div class="journey-photo">
-              <img src="assets/images/service-braids.jpg" alt="Tranças knotless elegantes com acabamento dourado">
-            </div>
-            <h3>Escolha o Seu Serviço</h3>
-            <a href="servicos.html" class="btn btn-gold">Carta de Serviços</a>
-          </article>
-
-          <article class="journey-card reveal reveal-delay-2">
-            <span class="journey-num">02</span>
-            <div class="journey-photo">
-              <img src="assets/images/portrait-atelier.jpg" alt="Especialista da Casa Dourada no salão em Maputo">
-            </div>
-            <h3>Conheça a Sua Especialista</h3>
-            <a href="sobre.html#equipa" class="btn btn-gold">A Nossa Equipa</a>
-          </article>
-
-          <article class="journey-card reveal reveal-delay-3">
-            <span class="journey-num">03</span>
-            <div class="journey-photo">
-              <img src="assets/images/hero-salon.jpg" alt="Interior luminoso da Casa Dourada com espelhos dourados">
-            </div>
-            <h3>Reserve a Sua Visita</h3>
-            <a href="marcacoes.html" class="btn btn-gold">Marcar Agora</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Carta de Serviços em 3 Pilares -->
-    <section class="section section-ivory">
-      <div class="container">
-        <div class="section-header-split reveal">
-          <div>
-            <div class="eyebrow-rule">
-              <span class="eyebrow">Carta de Serviços</span>
-            </div>
-            <h2>Nossos <em>Serviços</em></h2>
+        <div class="hero-ever-stage">
+          <div class="hero-ever-headline">
+            <span class="eyebrow">Polana Cimento, Maputo</span>
+            <h1>Beleza em <em>cada</em> detalhe</h1>
           </div>
-          <a href="servicos.html" class="text-link">Ver carta completa</a>
+          <div class="hero-ever-quote">
+            <blockquote>“ A sua beleza é celebrada em cada gesto preciso e sereno. ”</blockquote>
+            <cite>Casa Dourada · Moçambique</cite>
+          </div>
         </div>
 
-        <div class="pillars-grid">
-          <article class="pillar-card reveal reveal-delay-1">
-            <span class="pillar-index">Pilar I</span>
-            <h3>Cabelo e Penteados</h3>
-            <p>Cuidado técnico, textura respeitada e brilho natural para fios afro, cacheados, ondulados e lisos.</p>
-            <ul class="pillar-list">
-              <li><a href="servicos.html#trancas-penteados">Tranças e Penteados</a><span class="pillar-price">2 800 MT</span></li>
-              <li><a href="servicos.html#corte-hidratacao">Corte e Hidratação Capilar</a><span class="pillar-price">1 900 MT</span></li>
-              <li><a href="servicos.html#coloracao-mechas">Coloração e Mechas Luminosas</a><span class="pillar-price">3 600 MT</span></li>
-              <li><a href="servicos.html#escova-definicao">Escova Modelada e Definição</a><span class="pillar-price">1 200 MT</span></li>
-            </ul>
-            <a href="servicos.html?pilar=cabelo" class="text-link">Explorar cabelo</a>
-          </article>
-
-          <article class="pillar-card reveal reveal-delay-2">
-            <span class="pillar-index">Pilar II</span>
-            <h3>Rosto, Olhar e Bem-Estar</h3>
-            <p>Rituais serenos de limpeza delicada, enquadramento do olhar, relaxamento cranial e cuidado corporal.</p>
-            <ul class="pillar-list">
-              <li><a href="servicos.html#tratamento-facial">Tratamento Facial Luminoso</a><span class="pillar-price">2 400 MT</span></li>
-              <li><a href="servicos.html#sobrancelhas-pestanas">Design de Sobrancelhas e Pestanas</a><span class="pillar-price">1 100 MT</span></li>
-              <li><a href="servicos.html#massagem-couro-cabeludo">Massagem de Couro Cabeludo</a><span class="pillar-price">1 800 MT</span></li>
-              <li><a href="servicos.html#depilacao-cera">Depilação com Cera Morna</a><span class="pillar-price">1 300 MT</span></li>
-            </ul>
-            <a href="servicos.html?pilar=rosto" class="text-link">Explorar estética</a>
-          </article>
-
-          <article class="pillar-card reveal reveal-delay-3">
-            <span class="pillar-index">Pilar III</span>
-            <h3>Mãos, Pés e Maquilhagem</h3>
-            <p>Acabamentos elegantes e duradouros pensados para o quotidiano, casamentos, lobolo e ocasiões formais.</p>
-            <ul class="pillar-list">
-              <li><a href="servicos.html#manicure-pedicure">Manicure e Pedicure Dourada</a><span class="pillar-price">1 500 MT</span></li>
-              <li><a href="servicos.html#maquilhagem-eventos">Maquilhagem para Eventos</a><span class="pillar-price">3 200 MT</span></li>
-            </ul>
-            <a href="servicos.html?pilar=acabamento" class="text-link">Explorar acabamento</a>
-          </article>
-        </div>
+        <span class="scroll-cue">Deslize para explorar</span>
       </div>
     </section>
 
-    <!-- Notas de Clientes (Assimétrico em Dourado Antigo Profundo — inspirado em Love Notes) -->
-    <section class="section section-gold-deep">
-      <div class="container love-notes-grid reveal">
-        <div class="love-notes-side">
-          <span class="eyebrow eyebrow-light">Testemunhos</span>
-          <h2><em>Notas</em> de Clientes</h2>
-          <div class="gold-divider-light"></div>
-          <p>Palavras reais de mulheres que escolhem abrandar o ritmo connosco em Maputo.</p>
+    <!-- Colagem Editorial com revelação blur-to-sharp -->
+    <section class="collage-section">
+      <div class="container collage-grid">
+        <div class="collage-col">
+          <div class="collage-tile reveal"><img src="assets/images/service-braids.jpg" alt="Tranças knotless elegantes com anéis dourados"></div>
+          <div class="collage-tile reveal"><img src="assets/images/service-haircare.jpg" alt="Óleo botânico dourado sobre mármore branco"></div>
         </div>
 
-        <div class="love-notes-list">
-          <article class="note-item">
-            <blockquote class="note-quote">
-              “Entrar na Casa Dourada é deixar o ritmo agitado da cidade lá fora. Saí do meu dia de lobolo com a pele radiante e a certeza de que cada detalhe foi cuidado com respeito.”
-            </blockquote>
-            <p class="note-author">— Amélia Tembe, Sommerschield</p>
-          </article>
-
-          <article class="note-item">
-            <blockquote class="note-quote">
-              “Foi a primeira vez que fiz tranças knotless sem sentir qualquer tensão no couro cabeludo. A leveza e o acabamento dourado discreto superaram todas as expectativas.”
-            </blockquote>
-            <p class="note-author">— Fátima Mabunda, Polana Cimento</p>
-          </article>
-
-          <article class="note-item">
-            <blockquote class="note-quote">
-              “A massagem de couro cabeludo com óleo morno de marula virou o meu ritual mensal. O silêncio, o chá quente e a pontualidade tornam este salão único em Maputo.”
-            </blockquote>
-            <p class="note-author">— Carla Macuácua, Triunfo</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- As Nossas Cortesias (Cartão Branco Flutuante — inspirado em Our Amenities) -->
-    <section class="amenities-backdrop-section">
-      <div class="amenities-bg" aria-hidden="true"></div>
-      <div class="container">
-        <div class="amenities-floating-card reveal">
-          <span class="eyebrow">Hospitalidade</span>
-          <h2>As Nossas <em>Cortesias</em></h2>
-          <p>Em cada atendimento na Casa Dourada oferecemos gestos simples pensados para cuidar não apenas do seu visual, mas do seu descanso.</p>
+        <div class="collage-center blur-reveal">
+          <span class="eyebrow">A Nossa Filosofia</span>
+          <p class="collage-statement">A arte da beleza discreta</p>
           <div class="gold-divider gold-divider-center"></div>
+          <p class="lead">Cada detalhe é desenhado com calma para realçar a sua beleza natural sem perder a sua autenticidade.</p>
+          <div style="margin-top: 1.85rem;">
+            <a href="sobre.html" class="text-link">Conhecer a nossa história</a>
+          </div>
+        </div>
 
-          <ul class="amenities-stack">
-            <li>Chá Artesanal e Água Aromatizada</li>
-            <li>Consulta Personalizada de Imagem</li>
-            <li>Toalhas Mornas em Algodão</li>
-            <li>Massagem Breve nas Mãos</li>
-            <li>Ambiente Acústico Sereno</li>
-            <li>Estacionamento Reservado no Pátio</li>
-          </ul>
+        <div class="collage-col">
+          <div class="collage-tile reveal"><img src="assets/images/service-nails.jpg" alt="Unhas marfim com delicadas pontas douradas"></div>
+          <div class="collage-tile reveal"><img src="assets/images/service-makeup.jpg" alt="Maquilhagem editorial natural e luminosa"></div>
+        </div>
+      </div>
+    </section>
 
-          <p style="margin-bottom: 1.85rem;">Pronta para transformar o seu cuidado num ritual regular?</p>
-          <a href="marcacoes.html" class="btn btn-gold">Marcar Atendimento</a>
+    <!-- Diagrama Interativo 01–06 + Marquee Gigante Lento -->
+    <section class="hotspot-section" aria-label="Explorar cuidados">
+      <div class="giant-marquee" aria-hidden="true">
+        <div class="giant-marquee-track">
+          <span class="giant-marquee-text">Beleza em cada detalhe</span>
+          <span class="giant-marquee-text">Beleza em cada detalhe</span>
+          <span class="giant-marquee-text">Beleza em cada detalhe</span>
+          <span class="giant-marquee-text">Beleza em cada detalhe</span>
+        </div>
+      </div>
+
+      <div class="container hotspot-layout">
+        <div class="hotspot-card blur-reveal">
+          <div class="hotspot-card-head">
+            <img src="assets/images/service-braids.jpg" alt="Tranças knotless elegantes" class="hotspot-thumb" id="hotspotThumb">
+            <div>
+              <span class="hotspot-code" id="hotspotCode">01 · Cabelo</span>
+              <h2 class="hotspot-title" id="hotspotTitle">Tranças e Penteados</h2>
+            </div>
+          </div>
+
+          <p class="hotspot-desc" id="hotspotDesc">
+            Box braids finas, tranças knotless leves e penteados de cerimónia criados sem tensão excessiva para valorizar a saúde dos seus fios.
+          </p>
+
+          <div class="hotspot-links" id="hotspotLinks">
+            <a href="servicos.html#trancas-penteados">Tranças e Penteados</a>
+            <span class="hotspot-pipe" aria-hidden="true">|</span>
+            <a href="servicos.html#escova-definicao">Escova e Definição</a>
+          </div>
+
+          <div class="hotspot-pin-bar" role="group" aria-label="Selecionar área de cuidado">
+            <button type="button" class="hotspot-pin is-active" data-spot="0" aria-pressed="true" aria-label="Ver Cabelo e Tranças">01</button>
+            <button type="button" class="hotspot-pin" data-spot="1" aria-pressed="false" aria-label="Ver Cor e Hidratação">02</button>
+            <button type="button" class="hotspot-pin" data-spot="2" aria-pressed="false" aria-label="Ver Tratamento Facial">03</button>
+            <button type="button" class="hotspot-pin" data-spot="3" aria-pressed="false" aria-label="Ver Sobrancelhas e Pestanas">04</button>
+            <button type="button" class="hotspot-pin" data-spot="4" aria-pressed="false" aria-label="Ver Head Spa e Corpo">05</button>
+            <button type="button" class="hotspot-pin" data-spot="5" aria-pressed="false" aria-label="Ver Unhas e Maquilhagem">06</button>
+          </div>
+        </div>
+
+        <div class="hotspot-stage reveal">
+          <div class="hotspot-stage-inner">
+            <img src="assets/images/service-braids.jpg" alt="Detalhe de cuidado capilar na Casa Dourada" class="hotspot-main-img" id="hotspotMainImg">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Split Editorial Assimétrico -->
+    <section class="endless-split">
+      <div class="endless-copy blur-reveal">
+        <span class="eyebrow">Cuidado Personalizado</span>
+        <h2 class="endless-statement">Nossos serviços feitos à sua medida</h2>
+        <p>Na Casa Dourada, nenhum detalhe passa despercebido. Cada tratamento é conduzido com calma para harmonizar com a sua textura natural, a sua pele e o seu ritmo em Maputo.</p>
+        <a href="servicos.html" class="btn btn-gold"><span>Ver Todos os Serviços</span></a>
+      </div>
+      <div class="endless-media">
+        <img src="assets/images/service-scalp-spa.jpg" alt="Ritual de massagem relaxante no couro cabeludo na Casa Dourada">
+      </div>
+    </section>
+
+    <!-- Cartão de Destaque Expansivo -->
+    <section class="glow-curtain" id="glowCurtain">
+      <div class="glow-curtain-bg" aria-hidden="true"></div>
+      <div class="container">
+        <div class="glow-card blur-reveal">
+          <img src="assets/images/service-brows.jpg" alt="Detalhe luminoso do olhar na Casa Dourada" class="glow-inset-photo">
+          <span class="eyebrow">Polana Cimento · Maputo</span>
+          <h2>O seu momento de <em>luz</em> começa aqui</h2>
+          <p>Um instante tranquilo com chá artesanal, toalhas mornas e atenção exclusiva para restaurar o seu equilíbrio.</p>
+          <a href="marcacoes.html" class="btn btn-gold"><span>Fazer Marcação</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Split 40/60 com lado esquerdo fixo -->
+    <section class="section">
+      <div class="container faq-split">
+        <aside class="faq-side reveal">
+          <span class="eyebrow">Dúvidas Comuns</span>
+          <h2>Perguntas <em>Frequentes</em></h2>
+          <p>Não encontrou a resposta que procurava? Fale com a nossa receção em Maputo.</p>
+          <a href="marcacoes.html" class="btn btn-outline"><span>Contactar Salão</span></a>
+        </aside>
+
+        <div class="faq-list reveal">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Quais formas de pagamento são aceites?</span>
+              <span class="faq-indicator" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel"><div class="faq-panel-inner">O pagamento é efetuado no salão após o atendimento. Aceitamos numerário em Meticais (MT), M-Pesa, e-Mola e cartão bancário.</div></div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Onde fica a Casa Dourada e qual é o horário?</span>
+              <span class="faq-indicator" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel"><div class="faq-panel-inner">Estamos na Av. Julius Nyerere, 1140, Polana Cimento, Maputo. Atendemos de terça a sábado das 08:30 às 19:00 e ao domingo das 10:00 às 16:00.</div></div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Como preparar o cabelo na primeira visita?</span>
+              <span class="faq-indicator" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel"><div class="faq-panel-inner">Pode chegar com o cabelo limpo ou solicitar lavagem hidratante no próprio dia. Para coloração e mechas, fazemos uma breve avaliação antes de iniciar.</div></div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Posso combinar mais de um serviço no mesmo dia?</span>
+              <span class="faq-indicator" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel"><div class="faq-panel-inner">Sim. Basta indicar nas observações da sua marcação e a receção organiza os horários em sequência confortável.</div></div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Qual é o prazo para remarcar uma visita?</span>
+              <span class="faq-indicator" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel"><div class="faq-panel-inner">Pedimos apenas que nos avise com pelo menos 12 horas de antecedência através do número +258 84 312 0890.</div></div>
+          </div>
         </div>
       </div>
     </section>
@@ -289,17 +259,7 @@
 
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-grid">
-        <div>
-          <a href="index.html" class="brand">
-            <span class="brand-name">Casa Dourada</span>
-            <span class="brand-sub">Ateliê de Beleza · Maputo</span>
-          </a>
-          <p style="margin-top: 1.1rem; max-width: 290px; font-size: 0.86rem;">
-            Salão de beleza feminino dedicado ao cuidado consciente, à calma e à hospitalidade em Moçambique.
-          </p>
-        </div>
-
+      <div class="footer-top-grid">
         <div>
           <h3 class="footer-heading">Páginas</h3>
           <ul class="footer-links">
@@ -310,7 +270,6 @@
             <li><a href="marcacoes.html">Marcações</a></li>
           </ul>
         </div>
-
         <div>
           <h3 class="footer-heading">Horário</h3>
           <ul class="footer-links">
@@ -319,9 +278,8 @@
             <li>Segunda-feira: Encerrado</li>
           </ul>
         </div>
-
         <div>
-          <h3 class="footer-heading">Visite-nos</h3>
+          <h3 class="footer-heading">Contacto</h3>
           <ul class="footer-links">
             <li>Av. Julius Nyerere, 1140</li>
             <li>Polana Cimento, Maputo</li>
@@ -331,12 +289,20 @@
         </div>
       </div>
 
-      <div class="footer-bottom">
-        <span>Casa Dourada · Maputo, Moçambique</span>
-        <span>Todos os direitos reservados · 2026</span>
+      <div class="footer-wordmark-row">
+        <span class="footer-mega-wordmark">Casa Dourada</span>
+        <span class="footer-meta">Maputo, Moçambique · 2026</span>
       </div>
     </div>
   </footer>
+
+  <a href="servicos.html" class="final-curtain">
+    <img src="assets/images/gallery-styling.jpg" alt="Explorar serviços da Casa Dourada">
+    <div class="final-curtain-content">
+      <h2>Explore cada detalhe da Casa Dourada</h2>
+      <span class="btn btn-white"><span>Ver Serviços</span></span>
+    </div>
+  </a>
 
   <script src="assets/js/main.js"></script>
 </body>

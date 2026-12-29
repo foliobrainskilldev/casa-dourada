@@ -1,7 +1,8 @@
 /* ==========================================================================
-   Casa Dourada — Interatividade Editorial
-   Hero rotativo, barra de progresso, cabeçalho adaptativo, filtros de
-   10 serviços, carrossel de testemunhos, FAQ, galeria e marcações.
+   Casa Dourada — Interatividade & Movimento Editorial (inspirado em Ever)
+   Preloader suave, menu overlay em ecrã inteiro, hero sticky com citação
+   scrubbed no scroll, hotspots 01–06, diretório sticky com troca de imagem,
+   FAQ em acordeão, galeria lightbox e marcações em tempo real.
    ========================================================================== */
 
 (function () {
@@ -81,174 +82,125 @@
   };
 
   /* ------------------------------------------------------------------------
-     Barra de progresso dourada e elevação do cabeçalho ao deslocar
+     Preloader editorial rápido (apenas na primeira vista da sessão)
+     ------------------------------------------------------------------------ */
+  const preloader = document.getElementById("everPreloader");
+  if (preloader) {
+    const finishPreloader = function () {
+      window.setTimeout(function () {
+        preloader.classList.add("is-done");
+      }, 650);
+    };
+    if (document.readyState === "complete") {
+      finishPreloader();
+    } else {
+      window.addEventListener("load", finishPreloader, { once: true });
+      window.setTimeout(function () {
+        preloader.classList.add("is-done");
+      }, 1500);
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Menu Overlay em Ecrã Inteiro (Dourado & Branco)
+     ------------------------------------------------------------------------ */
+  const menuOpenBtn = document.getElementById("menuOpenBtn");
+  const menuCloseBtn = document.getElementById("menuCloseBtn");
+  const menuOverlay = document.getElementById("menuOverlay");
+
+  function setMenuOpen(isOpen) {
+    if (!menuOverlay) return;
+    menuOverlay.classList.toggle("is-open", isOpen);
+    menuOverlay.setAttribute("aria-hidden", String(!isOpen));
+    if (menuOpenBtn) menuOpenBtn.setAttribute("aria-expanded", String(isOpen));
+    document.body.style.overflow = isOpen ? "hidden" : "";
+    if (isOpen && menuCloseBtn) {
+      menuCloseBtn.focus();
+    } else if (!isOpen && menuOpenBtn) {
+      menuOpenBtn.focus();
+    }
+  }
+
+  if (menuOpenBtn && menuOverlay) {
+    menuOpenBtn.addEventListener("click", function () {
+      setMenuOpen(true);
+    });
+  }
+  if (menuCloseBtn) {
+    menuCloseBtn.addEventListener("click", function () {
+      setMenuOpen(false);
+    });
+  }
+  if (menuOverlay) {
+    menuOverlay.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        menuOverlay.classList.remove("is-open");
+        document.body.style.overflow = "";
+      });
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && menuOverlay.classList.contains("is-open")) {
+        setMenuOpen(false);
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Progresso de leitura + Hero Sticky Scroll-Scrubbed + Cabeçalho Adaptativo
      ------------------------------------------------------------------------ */
   const scrollProgress = document.getElementById("scrollProgress");
   const siteHeader = document.getElementById("siteHeader");
+  const heroScroll = document.getElementById("heroEverScroll");
+  const glowCurtain = document.getElementById("glowCurtain");
 
-  function handleScroll() {
-    const scrollTop = window.scrollY || document.documentElement.scrollTop;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    if (scrollProgress && docHeight > 0) {
-      const percent = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
-      scrollProgress.style.width = percent + "%";
-    }
-    if (siteHeader) {
-      siteHeader.classList.toggle("is-scrolled", scrollTop > 24);
-    }
-  }
+  function onScrollUpdate() {
+    const y = window.scrollY || document.documentElement.scrollTop;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
 
-  window.addEventListener("scroll", handleScroll, { passive: true });
-  handleScroll();
-
-  /* ------------------------------------------------------------------------
-     Menu móvel (botão apenas textual: "Menu" / "Fechar")
-     ------------------------------------------------------------------------ */
-  const menuToggle = document.getElementById("menuToggle");
-  const mainNav = document.getElementById("mainNav");
-
-  if (menuToggle && mainNav) {
-    menuToggle.addEventListener("click", function () {
-      const isOpen = mainNav.classList.toggle("is-open");
-      menuToggle.setAttribute("aria-expanded", String(isOpen));
-      menuToggle.textContent = isOpen ? "Fechar" : "Menu";
-    });
-
-    mainNav.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", function () {
-        mainNav.classList.remove("is-open");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.textContent = "Menu";
-      });
-    });
-
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && mainNav.classList.contains("is-open")) {
-        mainNav.classList.remove("is-open");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.textContent = "Menu";
-        menuToggle.focus();
-      }
-    });
-  }
-
-  /* ------------------------------------------------------------------------
-     Hero Editorial Rotativo (inspirado em Eight Five Zero & Muse)
-     ------------------------------------------------------------------------ */
-  const heroSlider = document.getElementById("heroSlider");
-
-  if (heroSlider) {
-    const heroTextSlides = heroSlider.querySelectorAll(".hero-slide-copy");
-    const heroImgSlides = heroSlider.querySelectorAll(".hero-slide-img");
-    const heroTabs = heroSlider.querySelectorAll(".hero-tab");
-    const slideCount = heroTextSlides.length;
-    let currentSlide = 0;
-    let heroTimer = null;
-
-    function goToHeroSlide(index) {
-      currentSlide = (index + slideCount) % slideCount;
-
-      heroTextSlides.forEach(function (slide, idx) {
-        slide.classList.toggle("is-active", idx === currentSlide);
-      });
-      heroImgSlides.forEach(function (img, idx) {
-        img.classList.toggle("is-active", idx === currentSlide);
-      });
-      heroTabs.forEach(function (tab, idx) {
-        const active = idx === currentSlide;
-        tab.classList.remove("is-active");
-        tab.setAttribute("aria-selected", String(active));
-        if (active) {
-          // Reinicia suavemente a animação da barra de progresso
-          void tab.offsetWidth;
-          tab.classList.add("is-active");
-        }
-      });
+    if (scrollProgress && maxScroll > 0) {
+      scrollProgress.style.width = Math.min(100, Math.max(0, (y / maxScroll) * 100)) + "%";
     }
 
-    function startHeroAutoplay() {
-      stopHeroAutoplay();
-      heroTimer = window.setInterval(function () {
-        goToHeroSlide(currentSlide + 1);
-      }, 6500);
+    if (heroScroll && siteHeader) {
+      const heroEnd = heroScroll.offsetHeight - window.innerHeight * 0.2;
+      const isOverHero = y < heroEnd - 80;
+      siteHeader.classList.toggle("is-transparent", isOverHero);
+      siteHeader.classList.toggle("is-scrolled", !isOverHero);
+
+      const progress = Math.min(1, Math.max(0, y / Math.max(1, heroScroll.offsetHeight - window.innerHeight)));
+      const headOpacity = Math.max(0, 1 - progress * 2.1);
+      const quoteOpacity = Math.min(1, Math.max(0, (progress - 0.34) * 2.2));
+      heroScroll.style.setProperty("--hero-scale", (1.03 + progress * 0.06).toFixed(3));
+      heroScroll.style.setProperty("--hero-fade", (0.42 + progress * 0.36).toFixed(3));
+      heroScroll.style.setProperty("--hero-headline-opacity", headOpacity.toFixed(3));
+      heroScroll.style.setProperty("--hero-headline-y", (-progress * 42).toFixed(1) + "px");
+      heroScroll.style.setProperty("--hero-quote-opacity", quoteOpacity.toFixed(3));
+      heroScroll.style.setProperty("--hero-quote-y", ((1 - quoteOpacity) * 26).toFixed(1) + "px");
+    } else if (siteHeader) {
+      siteHeader.classList.remove("is-transparent");
+      siteHeader.classList.toggle("is-scrolled", y > 24);
     }
 
-    function stopHeroAutoplay() {
-      if (heroTimer) {
-        window.clearInterval(heroTimer);
-        heroTimer = null;
-      }
-    }
-
-    heroTabs.forEach(function (tab) {
-      tab.addEventListener("click", function () {
-        const target = Number(tab.getAttribute("data-goto"));
-        goToHeroSlide(target);
-        startHeroAutoplay();
-      });
-    });
-
-    heroSlider.addEventListener("mouseenter", function () {
-      heroSlider.classList.add("is-paused");
-      stopHeroAutoplay();
-    });
-
-    heroSlider.addEventListener("mouseleave", function () {
-      heroSlider.classList.remove("is-paused");
-      startHeroAutoplay();
-    });
-
-    startHeroAutoplay();
-  }
-
-  /* ------------------------------------------------------------------------
-     Carrossel de Testemunhos ("Notas de Clientes")
-     ------------------------------------------------------------------------ */
-  const testimonialCarousel = document.getElementById("testimonialCarousel");
-
-  if (testimonialCarousel) {
-    const quoteSlides = testimonialCarousel.querySelectorAll(".testimonial-slide");
-    const quotePrev = document.getElementById("quotePrev");
-    const quoteNext = document.getElementById("quoteNext");
-    const quoteCounter = document.getElementById("quoteCounter");
-    let quoteIndex = 0;
-
-    function pad(num) {
-      return num < 10 ? "0" + num : String(num);
-    }
-
-    function renderQuote(nextIdx) {
-      quoteIndex = (nextIdx + quoteSlides.length) % quoteSlides.length;
-      quoteSlides.forEach(function (slide, idx) {
-        slide.classList.toggle("is-active", idx === quoteIndex);
-      });
-      if (quoteCounter) {
-        quoteCounter.textContent = pad(quoteIndex + 1) + " / " + pad(quoteSlides.length);
-      }
-    }
-
-    if (quotePrev) {
-      quotePrev.addEventListener("click", function () {
-        renderQuote(quoteIndex - 1);
-      });
-    }
-    if (quoteNext) {
-      quoteNext.addEventListener("click", function () {
-        renderQuote(quoteIndex + 1);
-      });
+    if (glowCurtain) {
+      const rect = glowCurtain.getBoundingClientRect();
+      const ratio = Math.min(1, Math.max(0, 1 - rect.top / window.innerHeight));
+      glowCurtain.style.setProperty("--glow-scale", (1.08 - ratio * 0.07).toFixed(3));
     }
   }
 
-  /* ------------------------------------------------------------------------
-     Animação editorial suave ao deslocar (revelação imediata na janela)
-     ------------------------------------------------------------------------ */
-  const revealElements = document.querySelectorAll(".reveal");
+  window.addEventListener("scroll", onScrollUpdate, { passive: true });
+  onScrollUpdate();
 
-  if (revealElements.length > 0) {
-    function revealInViewport() {
-      const triggerBottom = window.innerHeight * 1.15;
-      revealElements.forEach(function (el) {
-        if (el.getBoundingClientRect().top < triggerBottom) {
+  /* ------------------------------------------------------------------------
+     Reveal suave + Blur-to-Sharp (inspirado em ever.co.id)
+     ------------------------------------------------------------------------ */
+  const animatedEls = document.querySelectorAll(".reveal, .blur-reveal");
+
+  if (animatedEls.length > 0) {
+    function revealVisible() {
+      const limit = window.innerHeight * 1.12;
+      animatedEls.forEach(function (el) {
+        if (el.getBoundingClientRect().top < limit) {
           el.classList.add("is-visible");
         }
       });
@@ -264,63 +216,220 @@
             }
           });
         },
-        { threshold: 0.01, rootMargin: "0px 0px 90px 0px" }
+        { threshold: 0.01, rootMargin: "0px 0px 80px 0px" }
       );
 
-      revealElements.forEach(function (el) {
+      animatedEls.forEach(function (el) {
         observer.observe(el);
       });
-
-      revealInViewport();
-      window.addEventListener("load", revealInViewport, { once: true });
+      revealVisible();
+      window.addEventListener("load", revealVisible, { once: true });
     } else {
-      revealElements.forEach(function (el) {
+      animatedEls.forEach(function (el) {
         el.classList.add("is-visible");
       });
     }
   }
 
   /* ------------------------------------------------------------------------
-     Página Serviços: filtros por categoria
+     Hotspots Interativos 01–06 (inspirado no diagrama de Ever)
      ------------------------------------------------------------------------ */
-  const serviceFilterBtns = document.querySelectorAll("[data-service-filter]");
-  const serviceFeatures = document.querySelectorAll(".editorial-menu-item[data-pillar]");
+  const HOTSPOTS = [
+    {
+      code: "01 · Cabelo",
+      title: "Tranças e Penteados",
+      image: "assets/images/service-braids.jpg",
+      alt: "Tranças knotless elegantes com anéis dourados sutis",
+      desc: "Box braids finas, tranças knotless leves e penteados de cerimónia criados sem tensão excessiva para valorizar a saúde dos seus fios.",
+      links: [
+        { label: "Tranças e Penteados", href: "servicos.html#trancas-penteados" },
+        { label: "Escova e Definição", href: "servicos.html#escova-definicao" }
+      ]
+    },
+    {
+      code: "02 · Cor e Tratamento",
+      title: "Luz e Nutrição Capilar",
+      image: "assets/images/service-color.jpg",
+      alt: "Ondas suaves com mechas quentes em tom mel dourado",
+      desc: "Coloração em mel e caramelo, corte de precisão e infusões térmicas com óleos botânicos africanos de marula e baobá.",
+      links: [
+        { label: "Coloração e Mechas", href: "servicos.html#coloracao-mechas" },
+        { label: "Corte e Hidratação", href: "servicos.html#corte-hidratacao" }
+      ]
+    },
+    {
+      code: "03 · Rosto",
+      title: "Facial Luminoso",
+      image: "assets/images/service-facial.jpg",
+      alt: "Tratamento facial luminoso em cabine branca",
+      desc: "Limpeza botânica delicada, esfoliação enzimática, máscara antioxidante e drenagem linfática pensadas para o clima costeiro de Maputo.",
+      links: [
+        { label: "Tratamento Facial", href: "servicos.html#tratamento-facial" }
+      ]
+    },
+    {
+      code: "04 · Olhar",
+      title: "Sobrancelhas e Pestanas",
+      image: "assets/images/service-brows.jpg",
+      alt: "Sobrancelhas modeladas e pestanas curvadas com naturalidade",
+      desc: "Modelagem arquitetónica suave, henna natural opcional e lifting delicado de pestanas para um olhar descansado e harmonioso.",
+      links: [
+        { label: "Design de Sobrancelhas", href: "servicos.html#sobrancelhas-pestanas" }
+      ]
+    },
+    {
+      code: "05 · Bem-Estar",
+      title: "Head Spa e Corpo",
+      image: "assets/images/service-scalp-spa.jpg",
+      alt: "Massagem relaxante no couro cabeludo junto a tigela dourada",
+      desc: "Massagem craniana com óleo morno de marula sob vapor aromático e depilação delicada com cera hipoalergénica de mel e camomila.",
+      links: [
+        { label: "Massagem Craniana", href: "servicos.html#massagem-couro-cabeludo" },
+        { label: "Depilação com Cera", href: "servicos.html#depilacao-cera" }
+      ]
+    },
+    {
+      code: "06 · Acabamento",
+      title: "Unhas e Maquilhagem",
+      image: "assets/images/service-nails.jpg",
+      alt: "Unhas marfim com delicadas pontas douradas sobre seda branca",
+      desc: "Manicure e pedicure em tons marfim e dourado, além de maquilhagem luminosa e duradoura para casamentos, lobolo e eventos formais.",
+      links: [
+        { label: "Manicure e Pedicure", href: "servicos.html#manicure-pedicure" },
+        { label: "Maquilhagem para Eventos", href: "servicos.html#maquilhagem-eventos" }
+      ]
+    }
+  ];
 
-  if (serviceFilterBtns.length > 0 && serviceFeatures.length > 0) {
-    function applyServiceFilter(pillar) {
-      serviceFilterBtns.forEach(function (btn) {
-        const active = btn.getAttribute("data-service-filter") === pillar;
-        btn.classList.toggle("active", active);
-        btn.setAttribute("aria-selected", String(active));
+  const hotspotPins = document.querySelectorAll(".hotspot-pin[data-spot]");
+  if (hotspotPins.length > 0) {
+    const hsMainImg = document.getElementById("hotspotMainImg");
+    const hsThumb = document.getElementById("hotspotThumb");
+    const hsCode = document.getElementById("hotspotCode");
+    const hsTitle = document.getElementById("hotspotTitle");
+    const hsDesc = document.getElementById("hotspotDesc");
+    const hsLinks = document.getElementById("hotspotLinks");
+
+    function activateHotspot(index) {
+      const data = HOTSPOTS[index];
+      if (!data) return;
+
+      hotspotPins.forEach(function (pin, i) {
+        const active = i === index;
+        pin.classList.toggle("is-active", active);
+        pin.setAttribute("aria-pressed", String(active));
       });
 
-      serviceFeatures.forEach(function (article) {
-        const matches = pillar === "todos" || article.getAttribute("data-pillar") === pillar;
-        article.classList.toggle("is-hidden", !matches);
-        if (matches) {
-          article.classList.add("is-visible");
-        }
-      });
+      if (hsMainImg) {
+        hsMainImg.style.opacity = "0.25";
+        window.setTimeout(function () {
+          hsMainImg.src = data.image;
+          hsMainImg.alt = data.alt;
+          hsMainImg.style.opacity = "1";
+        }, 160);
+      }
+      if (hsThumb) {
+        hsThumb.src = data.image;
+        hsThumb.alt = data.alt;
+      }
+      if (hsCode) hsCode.textContent = data.code;
+      if (hsTitle) hsTitle.textContent = data.title;
+      if (hsDesc) hsDesc.textContent = data.desc;
+      if (hsLinks) {
+        hsLinks.innerHTML = "";
+        data.links.forEach(function (item, idx) {
+          const a = document.createElement("a");
+          a.href = item.href;
+          a.textContent = item.label;
+          hsLinks.appendChild(a);
+          if (idx < data.links.length - 1) {
+            const sep = document.createElement("span");
+            sep.className = "hotspot-pipe";
+            sep.textContent = "|";
+            sep.setAttribute("aria-hidden", "true");
+            hsLinks.appendChild(sep);
+          }
+        });
+      }
     }
 
-    serviceFilterBtns.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        applyServiceFilter(btn.getAttribute("data-service-filter"));
+    hotspotPins.forEach(function (pin) {
+      pin.addEventListener("click", function () {
+        activateHotspot(Number(pin.getAttribute("data-spot")));
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Página Serviços: Diretório Sticky 50/50 + Filtros (inspirado em Ever)
+     ------------------------------------------------------------------------ */
+  const dirItems = document.querySelectorAll(".ever-dir-item[data-pillar]");
+  const previewImg = document.getElementById("everPreviewImg");
+  const previewTitle = document.getElementById("everPreviewTitle");
+  const previewPrice = document.getElementById("everPreviewPrice");
+  const serviceFilterBtns = document.querySelectorAll("[data-service-filter]");
+
+  if (dirItems.length > 0) {
+    function updateStickyPreview(item) {
+      if (!item) return;
+      dirItems.forEach(function (el) {
+        el.classList.toggle("is-active", el === item);
+      });
+      if (previewImg && item.dataset.image) {
+        previewImg.style.opacity = "0.4";
+        window.setTimeout(function () {
+          previewImg.src = item.dataset.image;
+          previewImg.alt = item.dataset.title || "";
+          previewImg.style.opacity = "1";
+        }, 120);
+      }
+      if (previewTitle && item.dataset.title) previewTitle.textContent = item.dataset.title;
+      if (previewPrice && item.dataset.price) previewPrice.textContent = item.dataset.price;
+    }
+
+    dirItems.forEach(function (item) {
+      item.addEventListener("mouseenter", function () {
+        updateStickyPreview(item);
+      });
+      item.addEventListener("focusin", function () {
+        updateStickyPreview(item);
       });
     });
 
-    const params = new URLSearchParams(window.location.search);
-    const pilarParam = params.get("pilar");
-    if (pilarParam && ["cabelo", "rosto", "acabamento"].indexOf(pilarParam) !== -1) {
-      applyServiceFilter(pilarParam);
+    if (serviceFilterBtns.length > 0) {
+      function applyFilter(pillar) {
+        serviceFilterBtns.forEach(function (btn) {
+          const active = btn.getAttribute("data-service-filter") === pillar;
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-selected", String(active));
+        });
+        let firstVisible = null;
+        dirItems.forEach(function (item) {
+          const show = pillar === "todos" || item.getAttribute("data-pillar") === pillar;
+          item.classList.toggle("is-hidden", !show);
+          if (show && !firstVisible) firstVisible = item;
+        });
+        if (firstVisible) updateStickyPreview(firstVisible);
+      }
+
+      serviceFilterBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          applyFilter(btn.getAttribute("data-service-filter"));
+        });
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      const pilarParam = params.get("pilar");
+      if (pilarParam && ["cabelo", "rosto", "acabamento"].indexOf(pilarParam) !== -1) {
+        applyFilter(pilarParam);
+      }
     }
   }
 
   /* ------------------------------------------------------------------------
-     Acordeão FAQ minimalista (zero ícones)
+     Acordeão FAQ Minimalista (zero ícones)
      ------------------------------------------------------------------------ */
   const faqItems = document.querySelectorAll(".faq-item");
-
   faqItems.forEach(function (item) {
     const trigger = item.querySelector(".faq-trigger");
     const panel = item.querySelector(".faq-panel");
@@ -328,7 +437,6 @@
 
     trigger.addEventListener("click", function () {
       const willOpen = !item.classList.contains("is-open");
-
       faqItems.forEach(function (other) {
         other.classList.remove("is-open");
         const otherBtn = other.querySelector(".faq-trigger");
@@ -336,7 +444,6 @@
         if (otherBtn) otherBtn.setAttribute("aria-expanded", "false");
         if (otherPanel) otherPanel.style.maxHeight = null;
       });
-
       if (willOpen) {
         item.classList.add("is-open");
         trigger.setAttribute("aria-expanded", "true");
@@ -356,13 +463,11 @@
     filterButtons.forEach(function (btn) {
       btn.addEventListener("click", function () {
         const filter = btn.getAttribute("data-filter");
-
         filterButtons.forEach(function (other) {
           const active = other === btn;
           other.classList.toggle("active", active);
           other.setAttribute("aria-selected", String(active));
         });
-
         galleryItems.forEach(function (item) {
           const cat = item.getAttribute("data-category");
           const visible = filter === "todos" || cat === filter;
@@ -381,34 +486,31 @@
     const closeBtn = document.getElementById("lightboxClose");
     const prevBtn = document.getElementById("lightboxPrev");
     const nextBtn = document.getElementById("lightboxNext");
-
     let activeList = [];
     let currentIndex = 0;
     let lastFocused = null;
 
-    function formatIndex(num) {
+    function pad(num) {
       return num < 10 ? "0" + num : String(num);
     }
 
     function renderLightbox() {
       const item = activeList[currentIndex];
       if (!item) return;
-
       const img = item.querySelector("img");
       lightboxImage.src = img.getAttribute("src");
       lightboxImage.alt = img.getAttribute("alt");
       lightboxTitle.textContent = item.getAttribute("data-title") || "";
       lightboxCaption.textContent = item.getAttribute("data-caption") || "";
-      lightboxCounter.textContent =
-        formatIndex(currentIndex + 1) + " / " + formatIndex(activeList.length);
+      lightboxCounter.textContent = pad(currentIndex + 1) + " / " + pad(activeList.length);
     }
 
-    function openLightbox(clickedItem) {
-      lastFocused = clickedItem;
+    function openLightbox(clicked) {
+      lastFocused = clicked;
       activeList = galleryItems.filter(function (el) {
         return !el.classList.contains("is-hidden");
       });
-      currentIndex = Math.max(0, activeList.indexOf(clickedItem));
+      currentIndex = Math.max(0, activeList.indexOf(clicked));
       renderLightbox();
       lightbox.classList.add("is-open");
       lightbox.setAttribute("aria-hidden", "false");
@@ -424,11 +526,8 @@
     }
 
     galleryItems.forEach(function (item) {
-      item.addEventListener("click", function () {
-        openLightbox(item);
-      });
+      item.addEventListener("click", function () { openLightbox(item); });
     });
-
     closeBtn.addEventListener("click", closeLightbox);
     prevBtn.addEventListener("click", function () {
       currentIndex = (currentIndex - 1 + activeList.length) % activeList.length;
@@ -456,7 +555,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     Marcações: 10 serviços, pré-seleção de serviço e especialista
+     Marcações: 10 serviços, pré-seleção por URL e resumo em tempo real
      ------------------------------------------------------------------------ */
   const bookingForm = document.getElementById("bookingForm");
 
@@ -491,13 +590,12 @@
     const emailError = document.getElementById("emailError");
 
     const today = new Date();
-    const minDate =
+    bookingDate.min =
       today.getFullYear() +
       "-" +
       String(today.getMonth() + 1).padStart(2, "0") +
       "-" +
       String(today.getDate()).padStart(2, "0");
-    bookingDate.min = minDate;
 
     const params = new URLSearchParams(window.location.search);
     const serviceParam = params.get("servico");
@@ -507,17 +605,14 @@
     const specialistParam = params.get("especialista");
     if (specialistParam) {
       Array.from(specialistSelect.options).forEach(function (opt) {
-        if (opt.value === specialistParam) {
-          specialistSelect.value = specialistParam;
-        }
+        if (opt.value === specialistParam) specialistSelect.value = specialistParam;
       });
     }
 
-    function formatDisplayDate(isoDate) {
-      if (!isoDate) return "Por selecionar";
-      const parts = isoDate.split("-");
-      if (parts.length !== 3) return isoDate;
-      return parts[2] + "/" + parts[1] + "/" + parts[0];
+    function formatDisplayDate(iso) {
+      if (!iso) return "Por selecionar";
+      const p = iso.split("-");
+      return p.length === 3 ? p[2] + "/" + p[1] + "/" + p[0] : iso;
     }
 
     function updateSummary() {
@@ -554,13 +649,6 @@
       confirmationBanner.classList.add("is-visible");
     }
 
-    function clearErrors() {
-      dateError.textContent = "";
-      nameError.textContent = "";
-      phoneError.textContent = "";
-      emailError.textContent = "";
-    }
-
     [serviceSelect, specialistSelect, bookingDate, bookingTime].forEach(function (field) {
       field.addEventListener("change", updateSummary);
       field.addEventListener("input", updateSummary);
@@ -572,17 +660,18 @@
       const savedRaw = localStorage.getItem(STORAGE_KEY);
       if (savedRaw) {
         const saved = JSON.parse(savedRaw);
-        if (saved && saved.reference) {
-          showConfirmation(saved);
-        }
+        if (saved && saved.reference) showConfirmation(saved);
       }
     } catch (err) {
-      // Ignorar caso localStorage não esteja disponível
+      // Ignorar
     }
 
     bookingForm.addEventListener("submit", function (event) {
       event.preventDefault();
-      clearErrors();
+      dateError.textContent = "";
+      nameError.textContent = "";
+      phoneError.textContent = "";
+      emailError.textContent = "";
 
       let valid = true;
       if (!bookingDate.value) {
@@ -594,8 +683,7 @@
         nameError.textContent = "Por favor, indique o seu nome completo.";
         valid = false;
       }
-      const phoneDigits = clientPhone.value.replace(/\D/g, "");
-      if (phoneDigits.length < 9) {
+      if (clientPhone.value.replace(/\D/g, "").length < 9) {
         phoneError.textContent = "Por favor, indique um número de telefone válido.";
         valid = false;
       }
@@ -624,7 +712,7 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(record));
       } catch (err) {
-        // Ignorar falha de armazenamento
+        // Ignorar
       }
 
       showConfirmation(record);
@@ -634,19 +722,13 @@
     if (newBookingBtn) {
       newBookingBtn.addEventListener("click", function () {
         bookingForm.reset();
-        clearErrors();
         updateSummary();
         clientName.focus();
       });
     }
-
     if (clearBookingBtn) {
       clearBookingBtn.addEventListener("click", function () {
-        try {
-          localStorage.removeItem(STORAGE_KEY);
-        } catch (err) {
-          // Ignorar
-        }
+        try { localStorage.removeItem(STORAGE_KEY); } catch (err) { /* ignore */ }
         confirmationBanner.classList.remove("is-visible");
         confirmationDetails.textContent = "";
       });
