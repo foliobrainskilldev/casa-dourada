@@ -4,15 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Marcações — Casa Dourada · Salão de Beleza Feminino em Maputo</title>
-  <meta name="description" content="Faça a sua marcação na Casa Dourada em Maputo. Escolha entre dez serviços exclusivos, data, horário e especialista.">
+  <meta name="description" content="Faça a sua marcação na Casa Dourada em Maputo. Escolha o serviço, a especialista de preferência, a data e o horário.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Marcellus&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <a href="#conteudo-principal" class="skip-link">Saltar para o conteúdo</a>
+
+  <div class="announcement-bar">
+    Atendimento exclusivo por marcação na Polana Cimento, Maputo · +258 84 312 0890
+  </div>
 
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
@@ -37,10 +41,10 @@
     <section class="page-hero">
       <div class="container">
         <span class="eyebrow">Reservas e Contactos</span>
-        <h1>Marque a Sua Visita</h1>
+        <h1>Marque a Sua <em>Visita</em></h1>
         <div class="gold-divider gold-divider-center"></div>
         <p class="lead">
-          Escolha qualquer um dos nossos dez serviços, a especialista de preferência e o horário mais conveniente em Maputo. O resumo atualiza automaticamente em Meticais.
+          Escolha o serviço pretendido, a especialista de preferência e o horário mais conveniente em Maputo. O resumo atualiza automaticamente em Meticais.
         </p>
       </div>
     </section>
@@ -51,29 +55,29 @@
           <div class="eyebrow-rule">
             <span class="eyebrow">Pedido de Reserva</span>
           </div>
-          <h2 style="margin-bottom: 0.75rem;">Detalhes do Atendimento</h2>
-          <p style="margin-bottom: 2.25rem;">O seu pedido é preparado localmente e o comprovativo fica guardado no navegador para consulta.</p>
+          <h2 style="margin-bottom: 0.7rem;">Detalhes do <em>Atendimento</em></h2>
+          <p style="margin-bottom: 2rem;">O seu pedido é preparado localmente e o comprovativo fica guardado no navegador para consulta.</p>
 
           <form id="bookingForm" novalidate>
             <div class="form-grid">
               <div class="form-group form-group-full">
-                <label for="serviceSelect">Serviço Pretendido (10 opções)</label>
+                <label for="serviceSelect">Serviço Pretendido</label>
                 <select id="serviceSelect" name="service" class="form-control" required>
                   <optgroup label="Cabelo e Penteados">
-                    <option value="trancas-penteados">01. Tranças e Penteados — Desde 2 800 MT</option>
-                    <option value="corte-hidratacao">02. Corte e Hidratação Capilar — Desde 1 900 MT</option>
-                    <option value="coloracao-mechas">03. Coloração e Mechas Luminosas — Desde 3 600 MT</option>
-                    <option value="escova-definicao">04. Escova Modelada e Definição — Desde 1 200 MT</option>
+                    <option value="trancas-penteados">Tranças e Penteados (2 800 MT)</option>
+                    <option value="corte-hidratacao">Corte e Hidratação (1 900 MT)</option>
+                    <option value="coloracao-mechas">Coloração e Mechas (3 600 MT)</option>
+                    <option value="escova-definicao">Escova e Definição (1 200 MT)</option>
                   </optgroup>
                   <optgroup label="Rosto, Olhar e Bem-Estar">
-                    <option value="tratamento-facial">05. Tratamento Facial Luminoso — Desde 2 400 MT</option>
-                    <option value="sobrancelhas-pestanas">06. Design de Sobrancelhas e Pestanas — Desde 1 100 MT</option>
-                    <option value="massagem-couro-cabeludo">07. Massagem de Couro Cabeludo — Desde 1 800 MT</option>
-                    <option value="depilacao-cera">08. Depilação com Cera Morna — Desde 1 300 MT</option>
+                    <option value="tratamento-facial">Tratamento Facial (2 400 MT)</option>
+                    <option value="sobrancelhas-pestanas">Sobrancelhas e Pestanas (1 100 MT)</option>
+                    <option value="massagem-couro-cabeludo">Massagem Craniana (1 800 MT)</option>
+                    <option value="depilacao-cera">Depilação com Cera (1 300 MT)</option>
                   </optgroup>
                   <optgroup label="Mãos, Pés e Maquilhagem">
-                    <option value="manicure-pedicure">09. Manicure e Pedicure Dourada — Desde 1 500 MT</option>
-                    <option value="maquilhagem-eventos">10. Maquilhagem para Eventos — Desde 3 200 MT</option>
+                    <option value="manicure-pedicure">Manicure e Pedicure (1 500 MT)</option>
+                    <option value="maquilhagem-eventos">Maquilhagem para Eventos (3 200 MT)</option>
                   </optgroup>
                 </select>
               </div>
@@ -126,11 +130,11 @@
               </div>
 
               <div class="form-group form-group-full">
-                <label for="clientNotes">Observações ou Serviços Combinados</label>
-                <textarea id="clientNotes" name="notes" class="form-control" placeholder="Indique se deseja combinar mais de um serviço, referências de estilo ou cuidados específicos."></textarea>
+                <label for="clientNotes">Observações</label>
+                <textarea id="clientNotes" name="notes" class="form-control" placeholder="Indique se deseja combinar mais de um serviço ou alguma preferência de estilo."></textarea>
               </div>
 
-              <div class="form-group form-group-full" style="margin-top: 0.5rem;">
+              <div class="form-group form-group-full" style="margin-top: 0.4rem;">
                 <button type="submit" class="btn btn-gold" id="submitBookingBtn" style="width: 100%;">Confirmar Pedido de Marcação</button>
               </div>
             </div>
@@ -141,7 +145,7 @@
             <h3>A sua marcação foi guardada com sucesso.</h3>
             <p id="confirmationDetails"></p>
             <div class="confirmation-actions">
-              <button type="button" class="btn btn-outline" id="newBookingBtn">Fazer Nova Marcação</button>
+              <button type="button" class="btn btn-outline" id="newBookingBtn">Nova Marcação</button>
               <button type="button" class="text-link" id="clearBookingBtn" style="align-self: center;">Remover último pedido</button>
             </div>
           </div>
@@ -150,11 +154,11 @@
         <aside class="booking-summary reveal" aria-label="Resumo da marcação">
           <span class="eyebrow">Resumo em Tempo Real</span>
           <h3 id="summaryServiceName">Tranças e Penteados</h3>
-          <p id="summaryServiceDesc" style="margin-top: 0.5rem; font-size: 0.88rem;">Box braids finas, tranças knotless, cornrows geométricas e penteados de cerimónia.</p>
+          <p id="summaryServiceDesc" style="margin-top: 0.5rem; font-size: 0.88rem;">Box braids finas, tranças knotless, cornrows geométricas e apanhados de cerimónia.</p>
 
           <div class="summary-list">
             <div class="summary-row">
-              <span class="summary-label">Pilar</span>
+              <span class="summary-label">Categoria</span>
               <span class="summary-value" id="summaryPillar">Cabelo e Penteados</span>
             </div>
             <div class="summary-row">
@@ -180,7 +184,7 @@
             <span class="summary-total-price" id="summaryPrice">2 800 MT</span>
           </div>
 
-          <p style="margin-top: 1.5rem; font-size: 0.8rem; line-height: 1.6;">
+          <p style="margin-top: 1.4rem; font-size: 0.8rem; line-height: 1.6;">
             O pagamento é efetuado no salão após o atendimento. Aceitamos numerário em Meticais, M-Pesa, e-Mola e cartão bancário.
           </p>
         </aside>
@@ -191,7 +195,7 @@
       <div class="container">
         <div class="section-header section-header-center reveal">
           <span class="eyebrow">Onde Estamos</span>
-          <h2>Visite a Casa Dourada em Maputo</h2>
+          <h2>Visite a Casa Dourada em <em>Maputo</em></h2>
         </div>
 
         <div class="contact-grid">
@@ -208,7 +212,7 @@
             <h3>Dias de Atendimento</h3>
             <p>Terça a Sábado: 08:30 às 19:00</p>
             <p>Domingo: 10:00 às 16:00</p>
-            <p style="margin-top: 0.75rem; font-size: 0.86rem;">Segunda-feira: Encerrado para formação interna e descanso da equipa.</p>
+            <p style="margin-top: 0.75rem; font-size: 0.86rem;">Segunda-feira: Encerrado para formação interna.</p>
           </article>
 
           <article class="contact-block reveal reveal-delay-3">
@@ -231,8 +235,8 @@
             <span class="brand-name">Casa Dourada</span>
             <span class="brand-sub">Ateliê de Beleza · Maputo</span>
           </a>
-          <p style="margin-top: 1.25rem; max-width: 280px; font-size: 0.86rem;">
-            Salão de beleza feminino dedicado ao cuidado consciente em Moçambique, unindo sofisticação minimalista e hospitalidade genuína.
+          <p style="margin-top: 1.1rem; max-width: 290px; font-size: 0.86rem;">
+            Salão de beleza feminino dedicado ao cuidado consciente, à calma e à hospitalidade em Moçambique.
           </p>
         </div>
 
@@ -248,29 +252,16 @@
         </div>
 
         <div>
-          <h3 class="footer-heading">Cabelo e Rosto</h3>
+          <h3 class="footer-heading">Horário</h3>
           <ul class="footer-links">
-            <li><a href="servicos.html#trancas-penteados">Tranças e Penteados</a></li>
-            <li><a href="servicos.html#corte-hidratacao">Corte e Hidratação Capilar</a></li>
-            <li><a href="servicos.html#coloracao-mechas">Coloração e Mechas Luminosas</a></li>
-            <li><a href="servicos.html#escova-definicao">Escova Modelada e Definição</a></li>
-            <li><a href="servicos.html#tratamento-facial">Tratamento Facial Luminoso</a></li>
+            <li>Terça a Sábado: 08:30 – 19:00</li>
+            <li>Domingo: 10:00 – 16:00</li>
+            <li>Segunda-feira: Encerrado</li>
           </ul>
         </div>
 
         <div>
-          <h3 class="footer-heading">Estética e Acabamento</h3>
-          <ul class="footer-links">
-            <li><a href="servicos.html#sobrancelhas-pestanas">Sobrancelhas e Pestanas</a></li>
-            <li><a href="servicos.html#massagem-couro-cabeludo">Massagem de Couro Cabeludo</a></li>
-            <li><a href="servicos.html#depilacao-cera">Depilação com Cera Morna</a></li>
-            <li><a href="servicos.html#manicure-pedicure">Manicure e Pedicure Dourada</a></li>
-            <li><a href="servicos.html#maquilhagem-eventos">Maquilhagem para Eventos</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h3 class="footer-heading">Contacto</h3>
+          <h3 class="footer-heading">Visite-nos</h3>
           <ul class="footer-links">
             <li>Av. Julius Nyerere, 1140</li>
             <li>Polana Cimento, Maputo</li>

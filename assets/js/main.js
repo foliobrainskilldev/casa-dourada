@@ -281,10 +281,10 @@
   }
 
   /* ------------------------------------------------------------------------
-     Página Serviços: filtros por pilar (10 serviços)
+     Página Serviços: filtros por categoria
      ------------------------------------------------------------------------ */
   const serviceFilterBtns = document.querySelectorAll("[data-service-filter]");
-  const serviceFeatures = document.querySelectorAll(".service-feature[data-pillar]");
+  const serviceFeatures = document.querySelectorAll(".editorial-menu-item[data-pillar]");
 
   if (serviceFilterBtns.length > 0 && serviceFeatures.length > 0) {
     function applyServiceFilter(pillar) {
@@ -294,13 +294,10 @@
         btn.setAttribute("aria-selected", String(active));
       });
 
-      let visibleCount = 0;
       serviceFeatures.forEach(function (article) {
         const matches = pillar === "todos" || article.getAttribute("data-pillar") === pillar;
         article.classList.toggle("is-hidden", !matches);
         if (matches) {
-          visibleCount += 1;
-          article.classList.toggle("reverse", visibleCount % 2 === 0);
           article.classList.add("is-visible");
         }
       });

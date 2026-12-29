@@ -3,16 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Serviços — Casa Dourada · 10 Serviços de Beleza em Maputo</title>
-  <meta name="description" content="Conheça os dez serviços exclusivos da Casa Dourada em Maputo, organizados em três pilares: cabelo e penteados, rosto e bem-estar, mãos, pés e maquilhagem.">
+  <title>Nossos Serviços — Casa Dourada · Salão de Beleza em Maputo</title>
+  <meta name="description" content="Explore a carta de serviços da Casa Dourada em Maputo: cabelo e penteados, rosto, olhar e bem-estar, mãos, pés e maquilhagem para eventos.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Marcellus&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <a href="#conteudo-principal" class="skip-link">Saltar para o conteúdo</a>
+
+  <div class="announcement-bar">
+    Atendimento exclusivo por marcação na Polana Cimento, Maputo · +258 84 312 0890
+  </div>
 
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
@@ -37,291 +41,178 @@
     <section class="page-hero">
       <div class="container">
         <span class="eyebrow">Carta de Rituais</span>
-        <h1>Os Nossos Dez Serviços</h1>
+        <h1>Nossos <em>Serviços</em></h1>
         <div class="gold-divider gold-divider-center"></div>
         <p class="lead">
-          Uma carta estruturada em três pilares de cuidado feminino — cabelo, bem-estar e acabamento final. Filtre por categoria ou percorra os dez serviços com preços em Meticais moçambicanos.
+          Cuidado capilar, estética delicada, bem-estar e acabamento editorial pensados para a rotina e as celebrações da mulher em Moçambique. Todos os valores estão em Meticais.
         </p>
       </div>
     </section>
 
-    <div class="service-filter-bar" role="tablist" aria-label="Filtrar os dez serviços por pilar">
-      <button type="button" class="filter-btn active" data-service-filter="todos" role="tab" aria-selected="true">Todos (10)</button>
-      <button type="button" class="filter-btn" data-service-filter="cabelo" role="tab" aria-selected="false">Cabelo e Penteados (4)</button>
-      <button type="button" class="filter-btn" data-service-filter="rosto" role="tab" aria-selected="false">Rosto, Olhar e Bem-Estar (4)</button>
-      <button type="button" class="filter-btn" data-service-filter="acabamento" role="tab" aria-selected="false">Mãos, Pés e Maquilhagem (2)</button>
+    <div class="banner-strip">
+      <img src="assets/images/hero-salon.jpg" alt="Salão Casa Dourada em Maputo com luz natural e espelhos em arco dourado">
     </div>
 
-    <section class="section" style="padding-top: 1.5rem;">
-      <div class="container" id="servicesList">
-        <!-- 01 -->
-        <article class="service-feature reveal" id="trancas-penteados" data-pillar="cabelo">
-          <div class="service-feature-media">
-            <div class="rect-frame">
+    <div class="service-filter-bar" role="tablist" aria-label="Filtrar serviços por categoria">
+      <button type="button" class="filter-btn active" data-service-filter="todos" role="tab" aria-selected="true">Todos</button>
+      <button type="button" class="filter-btn" data-service-filter="cabelo" role="tab" aria-selected="false">Cabelo e Penteados</button>
+      <button type="button" class="filter-btn" data-service-filter="rosto" role="tab" aria-selected="false">Rosto, Olhar e Bem-Estar</button>
+      <button type="button" class="filter-btn" data-service-filter="acabamento" role="tab" aria-selected="false">Mãos, Pés e Maquilhagem</button>
+    </div>
+
+    <!-- Menu Editorial em 2 Colunas (inspirado em Altitude /services) -->
+    <section class="section">
+      <div class="container">
+        <div class="editorial-menu-grid" id="servicesList">
+          <article class="editorial-menu-item reveal" id="trancas-penteados" data-pillar="cabelo">
+            <div class="menu-item-photo">
               <img src="assets/images/service-braids.jpg" alt="Tranças knotless e penteado elegante com detalhes dourados">
             </div>
-          </div>
-          <div class="service-feature-content">
-            <p class="service-feature-number">01</p>
-            <span class="eyebrow">Cabelo e Penteados</span>
-            <h2>Tranças e Penteados</h2>
-            <p>Estilos protetores desenhados com precisão para preservar a saúde da raiz. Desde box braids finas e tranças knotless leves até cornrows geométricas e apanhados de cerimónia.</p>
-            <div class="service-specs">
-              <div><span class="spec-label">Investimento</span><span class="spec-value">Desde 2 800 MT</span></div>
-              <div><span class="spec-label">Duração</span><span class="spec-value">150 a 240 min</span></div>
-              <div><span class="spec-label">Especialista</span><span class="spec-value">Nádia Mucavele</span></div>
+            <h2 class="menu-item-title">Tranças e Penteados</h2>
+            <p class="menu-item-price">Desde 2 800 MT · 150 a 240 min</p>
+            <p class="menu-item-desc">Estilos protetores executados com leveza para respeitar a saúde da raiz. Inclui box braids finas, tranças knotless, cornrows geométricas e apanhados de cerimónia.</p>
+            <p class="menu-item-meta">Manutenção recomendada: 6 a 8 semanas</p>
+            <div class="menu-item-footer">
+              <span class="menu-item-specialist">Nádia Mucavele</span>
+              <a href="marcacoes.html?servico=trancas-penteados" class="btn btn-gold">Marcar</a>
             </div>
-            <ul class="service-includes">
-              <li>Preparação suave do couro cabeludo com tónico hidratante</li>
-              <li>Execução leve sem tensão excessiva nas têmporas</li>
-              <li>Aplicação opcional de anéis subtis em tom dourado</li>
-            </ul>
-            <a href="marcacoes.html?servico=trancas-penteados" class="btn btn-gold">Marcar este Serviço</a>
-          </div>
-        </article>
+          </article>
 
-        <!-- 02 -->
-        <article class="service-feature reverse reveal" id="corte-hidratacao" data-pillar="cabelo">
-          <div class="service-feature-media">
-            <div class="rect-frame">
-              <img src="assets/images/service-haircare.jpg" alt="Ritual de hidratação capilar com óleo botânico dourado">
+          <article class="editorial-menu-item reveal" id="corte-hidratacao" data-pillar="cabelo">
+            <div class="menu-item-photo">
+              <img src="assets/images/service-haircare.jpg" alt="Óleo botânico dourado e toalhas brancas para hidratação capilar">
             </div>
-          </div>
-          <div class="service-feature-content">
-            <p class="service-feature-number">02</p>
-            <span class="eyebrow">Cabelo e Penteados</span>
-            <h2>Corte e Hidratação Capilar</h2>
-            <p>Diagnóstico personalizado, corte estrutural adaptado à textura real do fio e nutrição térmica profunda com óleos botânicos africanos e proteínas vegetais.</p>
-            <div class="service-specs">
-              <div><span class="spec-label">Investimento</span><span class="spec-value">Desde 1 900 MT</span></div>
-              <div><span class="spec-label">Duração</span><span class="spec-value">90 min</span></div>
-              <div><span class="spec-label">Especialista</span><span class="spec-value">Nádia Mucavele</span></div>
+            <h2 class="menu-item-title">Corte e Hidratação Capilar</h2>
+            <p class="menu-item-price">Desde 1 900 MT · 90 min</p>
+            <p class="menu-item-desc">Diagnóstico personalizado, corte estrutural adaptado à textura natural dos fios e nutrição térmica profunda com óleos botânicos africanos de marula e baobá.</p>
+            <p class="menu-item-meta">Manutenção recomendada: 4 a 6 semanas</p>
+            <div class="menu-item-footer">
+              <span class="menu-item-specialist">Nádia Mucavele</span>
+              <a href="marcacoes.html?servico=corte-hidratacao" class="btn btn-gold">Marcar</a>
             </div>
-            <ul class="service-includes">
-              <li>Lavagem calmante com massagem craniana prolongada</li>
-              <li>Máscara nutritiva com óleo de marula e baobá sob vapor</li>
-              <li>Corte de precisão e finalização natural ou polida</li>
-            </ul>
-            <a href="marcacoes.html?servico=corte-hidratacao" class="btn btn-gold">Marcar este Serviço</a>
-          </div>
-        </article>
+          </article>
 
-        <!-- 03 -->
-        <article class="service-feature reveal" id="coloracao-mechas" data-pillar="cabelo">
-          <div class="service-feature-media">
-            <div class="rect-frame">
+          <article class="editorial-menu-item reveal" id="coloracao-mechas" data-pillar="cabelo">
+            <div class="menu-item-photo">
               <img src="assets/images/service-color.jpg" alt="Cabelo ondulado com mechas suaves em tom mel dourado">
             </div>
-          </div>
-          <div class="service-feature-content">
-            <p class="service-feature-number">03</p>
-            <span class="eyebrow">Cabelo e Penteados</span>
-            <h2>Coloração e Mechas Luminosas</h2>
-            <p>Cor multidimensional inspirada na luz quente do fim de tarde em Maputo: balayage em mel e caramelo, cobertura uniforme de raiz e banho de brilho dourado protetor.</p>
-            <div class="service-specs">
-              <div><span class="spec-label">Investimento</span><span class="spec-value">Desde 3 600 MT</span></div>
-              <div><span class="spec-label">Duração</span><span class="spec-value">150 min</span></div>
-              <div><span class="spec-label">Especialista</span><span class="spec-value">Nádia Mucavele</span></div>
+            <h2 class="menu-item-title">Coloração e Mechas Luminosas</h2>
+            <p class="menu-item-price">Desde 3 600 MT · 150 min</p>
+            <p class="menu-item-desc">Cor multidimensional inspirada na luz quente do fim de tarde: balayage em mel e caramelo, cobertura uniforme de raiz e banho selante de brilho dourado.</p>
+            <p class="menu-item-meta">Manutenção recomendada: 8 a 12 semanas</p>
+            <div class="menu-item-footer">
+              <span class="menu-item-specialist">Nádia Mucavele</span>
+              <a href="marcacoes.html?servico=coloracao-mechas" class="btn btn-gold">Marcar</a>
             </div>
-            <ul class="service-includes">
-              <li>Teste de sensibilidade e avaliação da saúde da fibra</li>
-              <li>Fórmulas de baixo teor alcalino para preservar a maciez</li>
-              <li>Tratamento selante de cor e escova finalizada</li>
-            </ul>
-            <a href="marcacoes.html?servico=coloracao-mechas" class="btn btn-gold">Marcar este Serviço</a>
-          </div>
-        </article>
+          </article>
 
-        <!-- 04 -->
-        <article class="service-feature reverse reveal" id="escova-definicao" data-pillar="cabelo">
-          <div class="service-feature-media">
-            <div class="rect-frame">
-              <img src="assets/images/service-blowout.jpg" alt="Escova modelada luminosa e volumosa em salão branco e dourado">
+          <article class="editorial-menu-item reveal" id="escova-definicao" data-pillar="cabelo">
+            <div class="menu-item-photo">
+              <img src="assets/images/service-blowout.jpg" alt="Escova modelada luminosa em salão branco e dourado">
             </div>
-          </div>
-          <div class="service-feature-content">
-            <p class="service-feature-number">04</p>
-            <span class="eyebrow">Cabelo e Penteados</span>
-            <h2>Escova Modelada e Definição</h2>
-            <p>Acabamento leve, brilhante e resistente à humidade costeira. Ideal para uma semana elegante no trabalho ou como preparação antes de um evento especial.</p>
-            <div class="service-specs">
-              <div><span class="spec-label">Investimento</span><span class="spec-value">Desde 1 200 MT</span></div>
-              <div><span class="spec-label">Duração</span><span class="spec-value">60 min</span></div>
-              <div><span class="spec-label">Especialista</span><span class="spec-value">Lúcia Nhantumbo</span></div>
+            <h2 class="menu-item-title">Escova Modelada e Definição</h2>
+            <p class="menu-item-price">Desde 1 200 MT · 60 min</p>
+            <p class="menu-item-desc">Acabamento leve, brilhante e resistente à humidade costeira. Escolha entre escova polida, silk press suave ou definição natural de cachos com difusor.</p>
+            <p class="menu-item-meta">Manutenção recomendada: semanal ou para eventos</p>
+            <div class="menu-item-footer">
+              <span class="menu-item-specialist">Lúcia Nhantumbo</span>
+              <a href="marcacoes.html?servico=escova-definicao" class="btn btn-gold">Marcar</a>
             </div>
-            <ul class="service-includes">
-              <li>Proteção térmica leve antes da modelagem</li>
-              <li>Escolha entre escova polida, silk press suave ou difusor</li>
-              <li>Finalização anti-humidade com sérum luminoso</li>
-            </ul>
-            <a href="marcacoes.html?servico=escova-definicao" class="btn btn-gold">Marcar este Serviço</a>
-          </div>
-        </article>
+          </article>
 
-        <!-- 05 -->
-        <article class="service-feature reveal" id="tratamento-facial" data-pillar="rosto">
-          <div class="service-feature-media">
-            <div class="rect-frame">
+          <article class="editorial-menu-item reveal" id="tratamento-facial" data-pillar="rosto">
+            <div class="menu-item-photo">
               <img src="assets/images/service-facial.jpg" alt="Tratamento facial luminoso em cabine branca">
             </div>
-          </div>
-          <div class="service-feature-content">
-            <p class="service-feature-number">05</p>
-            <span class="eyebrow">Rosto, Olhar e Bem-Estar</span>
-            <h2>Tratamento Facial Luminoso</h2>
-            <p>Pensado para peles expostas ao sol intenso e ao vento marítimo de Maputo. Restaura a frescura, suaviza sinais de cansaço e reforça a barreira hidratante.</p>
-            <div class="service-specs">
-              <div><span class="spec-label">Investimento</span><span class="spec-value">Desde 2 400 MT</span></div>
-              <div><span class="spec-label">Duração</span><span class="spec-value">75 min</span></div>
-              <div><span class="spec-label">Especialista</span><span class="spec-value">Inês Mondlane</span></div>
+            <h2 class="menu-item-title">Tratamento Facial Luminoso</h2>
+            <p class="menu-item-price">Desde 2 400 MT · 75 min</p>
+            <p class="menu-item-desc">Limpeza botânica dupla, esfoliação enzimática suave, máscara iluminadora rica em antioxidantes e drenagem linfática facial para peles expostas ao sol de Maputo.</p>
+            <p class="menu-item-meta">Manutenção recomendada: mensal</p>
+            <div class="menu-item-footer">
+              <span class="menu-item-specialist">Inês Mondlane</span>
+              <a href="marcacoes.html?servico=tratamento-facial" class="btn btn-gold">Marcar</a>
             </div>
-            <ul class="service-includes">
-              <li>Higienização botânica dupla e esfoliação enzimática suave</li>
-              <li>Máscara iluminadora rica em antioxidantes naturais</li>
-              <li>Drenagem linfática facial e proteção solar invisível</li>
-            </ul>
-            <a href="marcacoes.html?servico=tratamento-facial" class="btn btn-gold">Marcar este Serviço</a>
-          </div>
-        </article>
+          </article>
 
-        <!-- 06 -->
-        <article class="service-feature reverse reveal" id="sobrancelhas-pestanas" data-pillar="rosto">
-          <div class="service-feature-media">
-            <div class="rect-frame">
+          <article class="editorial-menu-item reveal" id="sobrancelhas-pestanas" data-pillar="rosto">
+            <div class="menu-item-photo">
               <img src="assets/images/service-brows.jpg" alt="Design natural de sobrancelhas e pestanas curvadas">
             </div>
-          </div>
-          <div class="service-feature-content">
-            <p class="service-feature-number">06</p>
-            <span class="eyebrow">Rosto, Olhar e Bem-Estar</span>
-            <h2>Design de Sobrancelhas e Pestanas</h2>
-            <p>Enquadramento delicado que valoriza a simetria natural do rosto sem rigidez. Inclui modelagem precisa, tonalização opcional em henna suave e lifting natural de pestanas.</p>
-            <div class="service-specs">
-              <div><span class="spec-label">Investimento</span><span class="spec-value">Desde 1 100 MT</span></div>
-              <div><span class="spec-label">Duração</span><span class="spec-value">45 min</span></div>
-              <div><span class="spec-label">Especialista</span><span class="spec-value">Inês Mondlane</span></div>
+            <h2 class="menu-item-title">Design de Sobrancelhas e Pestanas</h2>
+            <p class="menu-item-price">Desde 1 100 MT · 45 min</p>
+            <p class="menu-item-desc">Mapeamento delicado respeitando o arco natural do rosto, remoção precisa com pinça ou linha fina, henna suave opcional e lifting natural de pestanas.</p>
+            <p class="menu-item-meta">Manutenção recomendada: 3 a 4 semanas</p>
+            <div class="menu-item-footer">
+              <span class="menu-item-specialist">Inês Mondlane</span>
+              <a href="marcacoes.html?servico=sobrancelhas-pestanas" class="btn btn-gold">Marcar</a>
             </div>
-            <ul class="service-includes">
-              <li>Mapeamento suave respeitando o arco natural</li>
-              <li>Remoção delicada com pinça ou linha fina</li>
-              <li>Hidratação final com sérum nutritivo para pestanas</li>
-            </ul>
-            <a href="marcacoes.html?servico=sobrancelhas-pestanas" class="btn btn-gold">Marcar este Serviço</a>
-          </div>
-        </article>
+          </article>
 
-        <!-- 07 -->
-        <article class="service-feature reveal" id="massagem-couro-cabeludo" data-pillar="rosto">
-          <div class="service-feature-media">
-            <div class="rect-frame">
-              <img src="assets/images/service-scalp-spa.jpg" alt="Massagem relaxante no couro cabeludo com tigela dourada e vapor suave">
+          <article class="editorial-menu-item reveal" id="massagem-couro-cabeludo" data-pillar="rosto">
+            <div class="menu-item-photo">
+              <img src="assets/images/service-scalp-spa.jpg" alt="Massagem relaxante no couro cabeludo com tigela dourada">
             </div>
-          </div>
-          <div class="service-feature-content">
-            <p class="service-feature-number">07</p>
-            <span class="eyebrow">Rosto, Olhar e Bem-Estar</span>
-            <h2>Massagem de Couro Cabeludo</h2>
-            <p>O nosso ritual inspirado em head spa para aliviar tensões, estimular a circulação e nutrir o couro cabeludo em silêncio absoluto com óleos mornos de marula e alecrim.</p>
-            <div class="service-specs">
-              <div><span class="spec-label">Investimento</span><span class="spec-value">Desde 1 800 MT</span></div>
-              <div><span class="spec-label">Duração</span><span class="spec-value">60 min</span></div>
-              <div><span class="spec-label">Especialista</span><span class="spec-value">Inês Mondlane</span></div>
+            <h2 class="menu-item-title">Massagem de Couro Cabeludo</h2>
+            <p class="menu-item-price">Desde 1 800 MT · 60 min</p>
+            <p class="menu-item-desc">Ritual inspirado em head spa para aliviar tensões e nutrir a raiz em silêncio absoluto, com óleos mornos de marula e alecrim, vapor aromático e drenagem cervical.</p>
+            <p class="menu-item-meta">Manutenção recomendada: quinzenal ou mensal</p>
+            <div class="menu-item-footer">
+              <span class="menu-item-specialist">Inês Mondlane</span>
+              <a href="marcacoes.html?servico=massagem-couro-cabeludo" class="btn btn-gold">Marcar</a>
             </div>
-            <ul class="service-includes">
-              <li>Esfoliação delicada para purificar a raiz</li>
-              <li>Infusão morna sob vapor aromático e lavagem em calma</li>
-              <li>Massagem craniana, cervical e nos ombros</li>
-            </ul>
-            <a href="marcacoes.html?servico=massagem-couro-cabeludo" class="btn btn-gold">Marcar este Serviço</a>
-          </div>
-        </article>
+          </article>
 
-        <!-- 08 -->
-        <article class="service-feature reverse reveal" id="depilacao-cera" data-pillar="rosto">
-          <div class="service-feature-media">
-            <div class="rect-frame">
-              <img src="assets/images/service-waxing.jpg" alt="Cera morna dourada e toalhas brancas sobre bandeja de mármore">
+          <article class="editorial-menu-item reveal" id="depilacao-cera" data-pillar="rosto">
+            <div class="menu-item-photo">
+              <img src="assets/images/service-waxing.jpg" alt="Cera morna dourada e toalhas enroladas sobre mármore branco">
             </div>
-          </div>
-          <div class="service-feature-content">
-            <p class="service-feature-number">08</p>
-            <span class="eyebrow">Rosto, Olhar e Bem-Estar</span>
-            <h2>Depilação com Cera Morna</h2>
-            <p>Procedimento rápido, higiénico e delicado para rosto ou zonas corporais, utilizando cera hipoalergénica de baixa temperatura enriquecida com mel e camomila.</p>
-            <div class="service-specs">
-              <div><span class="spec-label">Investimento</span><span class="spec-value">Desde 1 300 MT</span></div>
-              <div><span class="spec-label">Duração</span><span class="spec-value">45 min</span></div>
-              <div><span class="spec-label">Especialista</span><span class="spec-value">Lúcia Nhantumbo</span></div>
+            <h2 class="menu-item-title">Depilação com Cera Morna</h2>
+            <p class="menu-item-price">Desde 1 300 MT · 45 min</p>
+            <p class="menu-item-desc">Procedimento higiénico e delicado em cabina privada, com cera hipoalergénica de baixa temperatura enriquecida com mel e camomila para rosto ou corpo.</p>
+            <p class="menu-item-meta">Manutenção recomendada: 3 a 5 semanas</p>
+            <div class="menu-item-footer">
+              <span class="menu-item-specialist">Lúcia Nhantumbo</span>
+              <a href="marcacoes.html?servico=depilacao-cera" class="btn btn-gold">Marcar</a>
             </div>
-            <ul class="service-includes">
-              <li>Preparação purificante para proteger peles sensíveis</li>
-              <li>Materiais estritamente descartáveis e cabina privada</li>
-              <li>Loção calmante pós-depilação de absorção rápida</li>
-            </ul>
-            <a href="marcacoes.html?servico=depilacao-cera" class="btn btn-gold">Marcar este Serviço</a>
-          </div>
-        </article>
+          </article>
 
-        <!-- 09 -->
-        <article class="service-feature reveal" id="manicure-pedicure" data-pillar="acabamento">
-          <div class="service-feature-media">
-            <div class="rect-frame">
-              <img src="assets/images/service-nails.jpg" alt="Mãos com unhas em marfim suave e folha dourada">
+          <article class="editorial-menu-item reveal" id="manicure-pedicure" data-pillar="acabamento">
+            <div class="menu-item-photo">
+              <img src="assets/images/service-nails.jpg" alt="Mãos com unhas em marfim leitoso e detalhe dourado delicado">
             </div>
-          </div>
-          <div class="service-feature-content">
-            <p class="service-feature-number">09</p>
-            <span class="eyebrow">Mãos, Pés e Maquilhagem</span>
-            <h2>Manicure e Pedicure Dourada</h2>
-            <p>Cuidado rigoroso de cutículas, estética discreta e hidratação envolvente. Ideal para quem prefere tons marfim, nude, branco leitoso e detalhes minimalistas em dourado.</p>
-            <div class="service-specs">
-              <div><span class="spec-label">Investimento</span><span class="spec-value">Desde 1 500 MT</span></div>
-              <div><span class="spec-label">Duração</span><span class="spec-value">90 min</span></div>
-              <div><span class="spec-label">Especialista</span><span class="spec-value">Célia Sitoe</span></div>
+            <h2 class="menu-item-title">Manicure e Pedicure Dourada</h2>
+            <p class="menu-item-price">Desde 1 500 MT · 90 min</p>
+            <p class="menu-item-desc">Modelagem natural, cuidado rigoroso de cutículas, esfoliação fina, manteiga de karité morna e esmaltação clássica ou em gel em tons marfim, nude e dourado.</p>
+            <p class="menu-item-meta">Manutenção recomendada: 2 a 3 semanas</p>
+            <div class="menu-item-footer">
+              <span class="menu-item-specialist">Célia Sitoe</span>
+              <a href="marcacoes.html?servico=manicure-pedicure" class="btn btn-gold">Marcar</a>
             </div>
-            <ul class="service-includes">
-              <li>Modelagem natural e cuidado delicado de cutículas</li>
-              <li>Esfoliação fina e massagem com manteiga de karité morna</li>
-              <li>Esmaltação clássica ou gel de brilho espelhado</li>
-            </ul>
-            <a href="marcacoes.html?servico=manicure-pedicure" class="btn btn-gold">Marcar este Serviço</a>
-          </div>
-        </article>
+          </article>
 
-        <!-- 10 -->
-        <article class="service-feature reverse reveal" id="maquilhagem-eventos" data-pillar="acabamento">
-          <div class="service-feature-media">
-            <div class="rect-frame">
+          <article class="editorial-menu-item reveal" id="maquilhagem-eventos" data-pillar="acabamento">
+            <div class="menu-item-photo">
               <img src="assets/images/service-makeup.jpg" alt="Maquilhagem editorial natural e luminosa para eventos em Moçambique">
             </div>
-          </div>
-          <div class="service-feature-content">
-            <p class="service-feature-number">10</p>
-            <span class="eyebrow">Mãos, Pés e Maquilhagem</span>
-            <h2>Maquilhagem para Eventos</h2>
-            <p>Peles luminosas e fiéis ao seu tom real, sem peso nem excessos. Formulada para resistir ao calor e fotografar com suavidade em casamentos, lobolo, formaturas e galas.</p>
-            <div class="service-specs">
-              <div><span class="spec-label">Investimento</span><span class="spec-value">Desde 3 200 MT</span></div>
-              <div><span class="spec-label">Duração</span><span class="spec-value">75 min</span></div>
-              <div><span class="spec-label">Especialista</span><span class="spec-value">Célia Sitoe</span></div>
+            <h2 class="menu-item-title">Maquilhagem para Eventos</h2>
+            <p class="menu-item-price">Desde 3 200 MT · 75 min</p>
+            <p class="menu-item-desc">Pele luminosa e fiel ao seu subtom natural, formulada para resistir às temperaturas quentes e fotografar com suavidade em casamentos, lobolo, formaturas e galas.</p>
+            <p class="menu-item-meta">Ideal para: cerimónias e sessões fotográficas</p>
+            <div class="menu-item-footer">
+              <span class="menu-item-specialist">Célia Sitoe</span>
+              <a href="marcacoes.html?servico=maquilhagem-eventos" class="btn btn-gold">Marcar</a>
             </div>
-            <ul class="service-includes">
-              <li>Preparação hidratante para uniformizar a textura da pele</li>
-              <li>Correção sutil respeitando subtons quentes e neutros</li>
-              <li>Acabamento champanhe dourado e fixação de longa duração</li>
-            </ul>
-            <a href="marcacoes.html?servico=maquilhagem-eventos" class="btn btn-gold">Marcar este Serviço</a>
-          </div>
-        </article>
+          </article>
+        </div>
       </div>
     </section>
 
-    <!-- Tabela Resumo dos 10 Serviços -->
+    <!-- Tabela de Valores -->
     <section class="section section-ivory">
       <div class="container">
         <div class="section-header section-header-center reveal">
-          <span class="eyebrow">Referência de Valores</span>
-          <h2>Resumo Completo dos 10 Serviços</h2>
+          <span class="eyebrow">Referência</span>
+          <h2>Tabela de <em>Valores</em></h2>
           <p>Os preços finais podem variar conforme o comprimento do cabelo, extensões ou personalizações confirmadas em consulta.</p>
         </div>
 
@@ -329,24 +220,24 @@
           <table class="menu-table">
             <thead>
               <tr>
-                <th scope="col">N.º</th>
                 <th scope="col">Serviço</th>
-                <th scope="col">Pilar</th>
+                <th scope="col">Categoria</th>
                 <th scope="col">Duração</th>
-                <th scope="col">Valor Inicial</th>
+                <th scope="col">Especialista</th>
+                <th scope="col">Desde</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td>01</td><td class="col-name">Tranças e Penteados</td><td>Cabelo</td><td>150 a 240 min</td><td class="col-price">2 800 MT</td></tr>
-              <tr><td>02</td><td class="col-name">Corte e Hidratação Capilar</td><td>Cabelo</td><td>90 min</td><td class="col-price">1 900 MT</td></tr>
-              <tr><td>03</td><td class="col-name">Coloração e Mechas Luminosas</td><td>Cabelo</td><td>150 min</td><td class="col-price">3 600 MT</td></tr>
-              <tr><td>04</td><td class="col-name">Escova Modelada e Definição</td><td>Cabelo</td><td>60 min</td><td class="col-price">1 200 MT</td></tr>
-              <tr><td>05</td><td class="col-name">Tratamento Facial Luminoso</td><td>Rosto e Bem-Estar</td><td>75 min</td><td class="col-price">2 400 MT</td></tr>
-              <tr><td>06</td><td class="col-name">Design de Sobrancelhas e Pestanas</td><td>Rosto e Bem-Estar</td><td>45 min</td><td class="col-price">1 100 MT</td></tr>
-              <tr><td>07</td><td class="col-name">Massagem de Couro Cabeludo</td><td>Rosto e Bem-Estar</td><td>60 min</td><td class="col-price">1 800 MT</td></tr>
-              <tr><td>08</td><td class="col-name">Depilação com Cera Morna</td><td>Rosto e Bem-Estar</td><td>45 min</td><td class="col-price">1 300 MT</td></tr>
-              <tr><td>09</td><td class="col-name">Manicure e Pedicure Dourada</td><td>Acabamento</td><td>90 min</td><td class="col-price">1 500 MT</td></tr>
-              <tr><td>10</td><td class="col-name">Maquilhagem para Eventos</td><td>Acabamento</td><td>75 min</td><td class="col-price">3 200 MT</td></tr>
+              <tr><td class="col-name">Tranças e Penteados</td><td>Cabelo</td><td>150 a 240 min</td><td>Nádia Mucavele</td><td class="col-price">2 800 MT</td></tr>
+              <tr><td class="col-name">Corte e Hidratação Capilar</td><td>Cabelo</td><td>90 min</td><td>Nádia Mucavele</td><td class="col-price">1 900 MT</td></tr>
+              <tr><td class="col-name">Coloração e Mechas Luminosas</td><td>Cabelo</td><td>150 min</td><td>Nádia Mucavele</td><td class="col-price">3 600 MT</td></tr>
+              <tr><td class="col-name">Escova Modelada e Definição</td><td>Cabelo</td><td>60 min</td><td>Lúcia Nhantumbo</td><td class="col-price">1 200 MT</td></tr>
+              <tr><td class="col-name">Tratamento Facial Luminoso</td><td>Estética</td><td>75 min</td><td>Inês Mondlane</td><td class="col-price">2 400 MT</td></tr>
+              <tr><td class="col-name">Design de Sobrancelhas e Pestanas</td><td>Estética</td><td>45 min</td><td>Inês Mondlane</td><td class="col-price">1 100 MT</td></tr>
+              <tr><td class="col-name">Massagem de Couro Cabeludo</td><td>Bem-Estar</td><td>60 min</td><td>Inês Mondlane</td><td class="col-price">1 800 MT</td></tr>
+              <tr><td class="col-name">Depilação com Cera Morna</td><td>Estética</td><td>45 min</td><td>Lúcia Nhantumbo</td><td class="col-price">1 300 MT</td></tr>
+              <tr><td class="col-name">Manicure e Pedicure Dourada</td><td>Acabamento</td><td>90 min</td><td>Célia Sitoe</td><td class="col-price">1 500 MT</td></tr>
+              <tr><td class="col-name">Maquilhagem para Eventos</td><td>Acabamento</td><td>75 min</td><td>Célia Sitoe</td><td class="col-price">3 200 MT</td></tr>
             </tbody>
           </table>
         </div>
@@ -356,8 +247,8 @@
     <section class="cta-band">
       <div class="container reveal">
         <span class="eyebrow">Próximo Passo</span>
-        <h2>Pronta para reservar o seu ritual?</h2>
-        <p>Selecione qualquer um dos dez serviços e indique o horário ideal em Maputo.</p>
+        <h2>Pronta para reservar o seu <em>momento</em>?</h2>
+        <p>Selecione o serviço pretendido e indique o horário ideal em Maputo.</p>
         <a href="marcacoes.html" class="btn btn-gold">Ir para Marcações</a>
       </div>
     </section>
@@ -371,8 +262,8 @@
             <span class="brand-name">Casa Dourada</span>
             <span class="brand-sub">Ateliê de Beleza · Maputo</span>
           </a>
-          <p style="margin-top: 1.25rem; max-width: 280px; font-size: 0.86rem;">
-            Salão de beleza feminino dedicado ao cuidado consciente em Moçambique, unindo sofisticação minimalista e hospitalidade genuína.
+          <p style="margin-top: 1.1rem; max-width: 290px; font-size: 0.86rem;">
+            Salão de beleza feminino dedicado ao cuidado consciente, à calma e à hospitalidade em Moçambique.
           </p>
         </div>
 
@@ -388,29 +279,16 @@
         </div>
 
         <div>
-          <h3 class="footer-heading">Cabelo e Rosto</h3>
+          <h3 class="footer-heading">Horário</h3>
           <ul class="footer-links">
-            <li><a href="servicos.html#trancas-penteados">Tranças e Penteados</a></li>
-            <li><a href="servicos.html#corte-hidratacao">Corte e Hidratação Capilar</a></li>
-            <li><a href="servicos.html#coloracao-mechas">Coloração e Mechas Luminosas</a></li>
-            <li><a href="servicos.html#escova-definicao">Escova Modelada e Definição</a></li>
-            <li><a href="servicos.html#tratamento-facial">Tratamento Facial Luminoso</a></li>
+            <li>Terça a Sábado: 08:30 – 19:00</li>
+            <li>Domingo: 10:00 – 16:00</li>
+            <li>Segunda-feira: Encerrado</li>
           </ul>
         </div>
 
         <div>
-          <h3 class="footer-heading">Estética e Acabamento</h3>
-          <ul class="footer-links">
-            <li><a href="servicos.html#sobrancelhas-pestanas">Sobrancelhas e Pestanas</a></li>
-            <li><a href="servicos.html#massagem-couro-cabeludo">Massagem de Couro Cabeludo</a></li>
-            <li><a href="servicos.html#depilacao-cera">Depilação com Cera Morna</a></li>
-            <li><a href="servicos.html#manicure-pedicure">Manicure e Pedicure Dourada</a></li>
-            <li><a href="servicos.html#maquilhagem-eventos">Maquilhagem para Eventos</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h3 class="footer-heading">Contacto</h3>
+          <h3 class="footer-heading">Visite-nos</h3>
           <ul class="footer-links">
             <li>Av. Julius Nyerere, 1140</li>
             <li>Polana Cimento, Maputo</li>
