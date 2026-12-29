@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Marcações — Casa Dourada · Maputo</title>
   <meta name="description" content="Faça a sua marcação na Casa Dourada em Maputo. Escolha o serviço, a especialista de preferência, a data e o horário.">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Marcellus&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -14,23 +17,37 @@
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <a href="#conteudo-principal" class="skip-link">Saltar para o conteúdo</a>
 
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-group hide-mobile"><span>Av. Julius Nyerere, 1140 · Polana Cimento, Maputo</span></div>
+      <div class="topbar-group"><span>Ter–Sáb 08:30–19:00 · Dom 10:00–16:00</span><a href="tel:+258843120890">+258 84 312 0890</a></div>
+    </div>
+  </div>
+
   <header class="site-header" id="siteHeader">
-    <div class="header-grid">
-      <div class="header-left">
-        <button type="button" class="header-btn" id="menuOpenBtn" aria-expanded="false" aria-controls="menuOverlay">Menu</button>
-      </div>
-      <a href="index.html" class="header-brand">Casa Dourada</a>
-      <div class="header-right">
-        <a href="marcacoes.html" class="header-cta">Marcações</a>
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="Casa Dourada — Página inicial">
+        <img src="assets/images/logo-cd.png" alt="Logo Casa Dourada" class="brand-logo-img">
+        <span class="brand-text"><span class="brand-name">Casa Dourada</span><span class="brand-sub">Ateliê de Beleza · Maputo</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="index.html" class="nav-link">Início</a>
+        <a href="servicos.html" class="nav-link">Serviços</a>
+        <a href="sobre.html" class="nav-link">Sobre</a>
+        <a href="galeria.html" class="nav-link">Galeria</a>
+        <a href="marcacoes.html" class="nav-link active" aria-current="page">Marcações</a>
+      </nav>
+      <div class="header-actions-group">
+        <a href="marcacoes.html" class="nav-cta">Reservar</a>
+        <button type="button" class="menu-open-btn" id="menuOpenBtn" aria-expanded="false" aria-controls="menuOverlay">Menu</button>
       </div>
     </div>
   </header>
 
   <div class="menu-overlay" id="menuOverlay" role="dialog" aria-modal="true" aria-label="Menu de navegação" aria-hidden="true">
     <div class="menu-overlay-top">
-      <button type="button" class="menu-overlay-close" id="menuCloseBtn">Fechar</button>
-      <span class="menu-overlay-brand">Casa Dourada</span>
-      <a href="marcacoes.html" class="menu-overlay-close">Reservar</a>
+      <a href="index.html" class="menu-overlay-logo"><img src="assets/images/logo-cd-badge.png" alt="Logo Casa Dourada"><span class="menu-overlay-brand">Casa Dourada</span></a>
+      <button type="button" class="menu-overlay-btn" id="menuCloseBtn">Fechar</button>
     </div>
     <div class="menu-overlay-body">
       <div>
@@ -108,7 +125,6 @@
                   </optgroup>
                 </select>
               </div>
-
               <div class="form-group">
                 <label for="specialistSelect">Especialista</label>
                 <select id="specialistSelect" name="specialist" class="form-control">
@@ -119,13 +135,11 @@
                   <option value="Lúcia Nhantumbo">Lúcia Nhantumbo</option>
                 </select>
               </div>
-
               <div class="form-group">
                 <label for="bookingDate">Data Preferida</label>
                 <input type="date" id="bookingDate" name="date" class="form-control" required>
                 <span class="form-error" id="dateError" role="alert"></span>
               </div>
-
               <div class="form-group">
                 <label for="bookingTime">Horário</label>
                 <select id="bookingTime" name="time" class="form-control" required>
@@ -137,30 +151,25 @@
                   <option value="17:00">17:00</option>
                 </select>
               </div>
-
               <div class="form-group">
                 <label for="clientName">Nome Completo</label>
                 <input type="text" id="clientName" name="name" class="form-control" placeholder="Ex.: Helena Chissano" required>
                 <span class="form-error" id="nameError" role="alert"></span>
               </div>
-
               <div class="form-group">
                 <label for="clientPhone">Telefone (Moçambique)</label>
                 <input type="tel" id="clientPhone" name="phone" class="form-control" placeholder="+258 84 000 0000" required>
                 <span class="form-error" id="phoneError" role="alert"></span>
               </div>
-
               <div class="form-group">
                 <label for="clientEmail">Correio Eletrónico</label>
                 <input type="email" id="clientEmail" name="email" class="form-control" placeholder="nome@exemplo.co.mz">
                 <span class="form-error" id="emailError" role="alert"></span>
               </div>
-
               <div class="form-group form-group-full">
                 <label for="clientNotes">Observações</label>
                 <textarea id="clientNotes" name="notes" class="form-control" placeholder="Indique se deseja combinar mais de um serviço ou alguma preferência de estilo."></textarea>
               </div>
-
               <div class="form-group form-group-full" style="margin-top: 0.4rem;">
                 <button type="submit" class="btn btn-gold" id="submitBookingBtn" style="width: 100%;"><span>Confirmar Pedido de Marcação</span></button>
               </div>
@@ -182,7 +191,6 @@
           <span class="eyebrow">Resumo em Tempo Real</span>
           <h3 id="summaryServiceName">Tranças e Penteados</h3>
           <p id="summaryServiceDesc" style="margin-top: 0.5rem; font-size: 0.88rem;">Box braids finas, tranças knotless, cornrows geométricas e apanhados de cerimónia.</p>
-
           <div class="summary-list">
             <div class="summary-row"><span class="summary-label">Categoria</span><span class="summary-value" id="summaryPillar">Cabelo e Penteados</span></div>
             <div class="summary-row"><span class="summary-label">Duração</span><span class="summary-value" id="summaryDuration">150 a 240 min</span></div>
@@ -190,12 +198,7 @@
             <div class="summary-row"><span class="summary-label">Data</span><span class="summary-value" id="summaryDate">Por selecionar</span></div>
             <div class="summary-row"><span class="summary-label">Horário</span><span class="summary-value" id="summaryTime">09:00</span></div>
           </div>
-
-          <div class="summary-total">
-            <span class="summary-label">Valor Inicial</span>
-            <span class="summary-total-price" id="summaryPrice">2 800 MT</span>
-          </div>
-
+          <div class="summary-total"><span class="summary-label">Valor Inicial</span><span class="summary-total-price" id="summaryPrice">2 800 MT</span></div>
           <p style="margin-top: 1.4rem; font-size: 0.8rem; line-height: 1.6;">O pagamento é efetuado no salão após o atendimento. Aceitamos numerário em Meticais, M-Pesa, e-Mola e cartão bancário.</p>
         </aside>
       </div>
@@ -203,10 +206,7 @@
 
     <section class="section section-ivory">
       <div class="container">
-        <div class="blur-reveal" style="text-align: center; margin-bottom: 3rem;">
-          <span class="eyebrow">Onde Estamos</span>
-          <h2>Visite a Casa Dourada em <em>Maputo</em></h2>
-        </div>
+        <div class="section-header-center blur-reveal"><span class="eyebrow">Onde Estamos</span><h2>Visite a Casa Dourada em <em>Maputo</em></h2></div>
         <div class="contact-grid">
           <article class="contact-block reveal"><span class="eyebrow">Morada</span><h3>Polana Cimento</h3><p>Av. Julius Nyerere, 1140</p><p>Maputo, Moçambique</p><p style="margin-top: 0.75rem; font-size: 0.86rem;">Estacionamento reservado para clientes no interior do pátio.</p></article>
           <article class="contact-block reveal"><span class="eyebrow">Horário</span><h3>Dias de Atendimento</h3><p>Terça a Sábado: 08:30 às 19:00</p><p>Domingo: 10:00 às 16:00</p><p style="margin-top: 0.75rem; font-size: 0.86rem;">Segunda-feira: Encerrado para formação interna.</p></article>
@@ -220,37 +220,14 @@
     <div class="container">
       <div class="footer-top-grid">
         <div>
-          <h3 class="footer-heading">Páginas</h3>
-          <ul class="footer-links">
-            <li><a href="index.html">Início</a></li>
-            <li><a href="servicos.html">Serviços</a></li>
-            <li><a href="sobre.html">Sobre</a></li>
-            <li><a href="galeria.html">Galeria</a></li>
-            <li><a href="marcacoes.html">Marcações</a></li>
-          </ul>
+          <a href="index.html" class="footer-brand"><img src="assets/images/logo-cd-badge.png" alt="Logo Casa Dourada" class="footer-logo-img"><span><span class="footer-brand-name">Casa Dourada</span><span class="footer-brand-sub">Ateliê de Beleza · Maputo</span></span></a>
+          <p>Salão de beleza feminino dedicado ao cuidado consciente, à calma e à hospitalidade em Moçambique.</p>
         </div>
-        <div>
-          <h3 class="footer-heading">Horário</h3>
-          <ul class="footer-links">
-            <li>Terça a Sábado: 08:30 – 19:00</li>
-            <li>Domingo: 10:00 – 16:00</li>
-            <li>Segunda-feira: Encerrado</li>
-          </ul>
-        </div>
-        <div>
-          <h3 class="footer-heading">Contacto</h3>
-          <ul class="footer-links">
-            <li>Av. Julius Nyerere, 1140</li>
-            <li>Polana Cimento, Maputo</li>
-            <li>+258 84 312 0890</li>
-            <li>reservas@casadourada.co.mz</li>
-          </ul>
-        </div>
+        <div><h3 class="footer-heading">Páginas</h3><ul class="footer-links"><li><a href="index.html">Início</a></li><li><a href="servicos.html">Serviços</a></li><li><a href="sobre.html">Sobre</a></li><li><a href="galeria.html">Galeria</a></li><li><a href="marcacoes.html">Marcações</a></li></ul></div>
+        <div><h3 class="footer-heading">Horário</h3><ul class="footer-links"><li>Terça a Sábado: 08:30 – 19:00</li><li>Domingo: 10:00 – 16:00</li><li>Segunda-feira: Encerrado</li></ul></div>
+        <div><h3 class="footer-heading">Contacto</h3><ul class="footer-links"><li>Av. Julius Nyerere, 1140</li><li>Polana Cimento, Maputo</li><li>+258 84 312 0890</li><li>reservas@casadourada.co.mz</li></ul></div>
       </div>
-      <div class="footer-wordmark-row">
-        <span class="footer-mega-wordmark">Casa Dourada</span>
-        <span class="footer-meta">Maputo, Moçambique · 2026</span>
-      </div>
+      <div class="footer-bottom"><span>Casa Dourada · Maputo, Moçambique</span><span>Todos os direitos reservados · 2026</span></div>
     </div>
   </footer>
 

@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Galeria — Casa Dourada · Maputo</title>
   <meta name="description" content="Explore a galeria fotográfica da Casa Dourada em Maputo com imagens do nosso trabalho e do espaço em branco e dourado.">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Marcellus&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -14,23 +17,37 @@
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <a href="#conteudo-principal" class="skip-link">Saltar para o conteúdo</a>
 
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-group hide-mobile"><span>Av. Julius Nyerere, 1140 · Polana Cimento, Maputo</span></div>
+      <div class="topbar-group"><span>Ter–Sáb 08:30–19:00 · Dom 10:00–16:00</span><a href="tel:+258843120890">+258 84 312 0890</a></div>
+    </div>
+  </div>
+
   <header class="site-header" id="siteHeader">
-    <div class="header-grid">
-      <div class="header-left">
-        <button type="button" class="header-btn" id="menuOpenBtn" aria-expanded="false" aria-controls="menuOverlay">Menu</button>
-      </div>
-      <a href="index.html" class="header-brand">Casa Dourada</a>
-      <div class="header-right">
-        <a href="marcacoes.html" class="header-cta">Marcações</a>
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="Casa Dourada — Página inicial">
+        <img src="assets/images/logo-cd.png" alt="Logo Casa Dourada" class="brand-logo-img">
+        <span class="brand-text"><span class="brand-name">Casa Dourada</span><span class="brand-sub">Ateliê de Beleza · Maputo</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="index.html" class="nav-link">Início</a>
+        <a href="servicos.html" class="nav-link">Serviços</a>
+        <a href="sobre.html" class="nav-link">Sobre</a>
+        <a href="galeria.html" class="nav-link active" aria-current="page">Galeria</a>
+        <a href="marcacoes.html" class="nav-link">Marcações</a>
+      </nav>
+      <div class="header-actions-group">
+        <a href="marcacoes.html" class="nav-cta">Reservar</a>
+        <button type="button" class="menu-open-btn" id="menuOpenBtn" aria-expanded="false" aria-controls="menuOverlay">Menu</button>
       </div>
     </div>
   </header>
 
   <div class="menu-overlay" id="menuOverlay" role="dialog" aria-modal="true" aria-label="Menu de navegação" aria-hidden="true">
     <div class="menu-overlay-top">
-      <button type="button" class="menu-overlay-close" id="menuCloseBtn">Fechar</button>
-      <span class="menu-overlay-brand">Casa Dourada</span>
-      <a href="marcacoes.html" class="menu-overlay-close">Reservar</a>
+      <a href="index.html" class="menu-overlay-logo"><img src="assets/images/logo-cd-badge.png" alt="Logo Casa Dourada"><span class="menu-overlay-brand">Casa Dourada</span></a>
+      <button type="button" class="menu-overlay-btn" id="menuCloseBtn">Fechar</button>
     </div>
     <div class="menu-overlay-body">
       <div>
@@ -89,62 +106,20 @@
         </div>
 
         <div class="gallery-grid" id="galleryGrid">
-          <button type="button" class="gallery-item reveal" data-category="espaco" data-title="Salão Principal em Arco Dourado" data-caption="Espaço · Polana Cimento, Maputo">
-            <span class="gallery-photo"><img src="assets/images/hero-salon.jpg" alt="Salão principal da Casa Dourada com espelhos dourados em arco"></span>
-            <span class="gallery-caption"><span class="gallery-cat">Espaço</span><span class="gallery-title">Salão Principal em Arco Dourado</span></span>
-          </button>
-          <button type="button" class="gallery-item reveal" data-category="cabelo" data-title="Tranças Knotless em Apanhado Alto" data-caption="Tranças e Penteados">
-            <span class="gallery-photo"><img src="assets/images/service-braids.jpg" alt="Penteado de tranças knotless com anéis dourados sutis"></span>
-            <span class="gallery-caption"><span class="gallery-cat">Cabelo</span><span class="gallery-title">Tranças Knotless em Apanhado Alto</span></span>
-          </button>
-          <button type="button" class="gallery-item reveal" data-category="cabelo" data-title="Elixir Botânico de Hidratação" data-caption="Corte e Hidratação Capilar">
-            <span class="gallery-photo"><img src="assets/images/service-haircare.jpg" alt="Óleo botânico dourado sobre bancada de mármore branco"></span>
-            <span class="gallery-caption"><span class="gallery-cat">Cabelo</span><span class="gallery-title">Elixir Botânico de Hidratação</span></span>
-          </button>
-          <button type="button" class="gallery-item reveal" data-category="cabelo" data-title="Mechas em Mel e Luz Solar" data-caption="Coloração e Mechas Luminosas">
-            <span class="gallery-photo"><img src="assets/images/service-color.jpg" alt="Ondas suaves com mechas mel dourado sob luz solar"></span>
-            <span class="gallery-caption"><span class="gallery-cat">Cabelo</span><span class="gallery-title">Mechas em Mel e Luz Solar</span></span>
-          </button>
-          <button type="button" class="gallery-item reveal" data-category="cabelo" data-title="Escova Polida de Movimento Leve" data-caption="Escova Modelada e Definição">
-            <span class="gallery-photo"><img src="assets/images/service-blowout.jpg" alt="Escova modelada luminosa em salão branco e dourado"></span>
-            <span class="gallery-caption"><span class="gallery-cat">Cabelo</span><span class="gallery-title">Escova Polida de Movimento Leve</span></span>
-          </button>
-          <button type="button" class="gallery-item reveal" data-category="cabelo" data-title="Cachos Naturais e Brilho Solar" data-caption="Cabelo Natural · Definição e Nutrição">
-            <span class="gallery-photo"><img src="assets/images/gallery-styling.jpg" alt="Mulher com cachos naturais hidratados e luminosos"></span>
-            <span class="gallery-caption"><span class="gallery-cat">Cabelo</span><span class="gallery-title">Cachos Naturais e Brilho Solar</span></span>
-          </button>
-          <button type="button" class="gallery-item reveal" data-category="rosto" data-title="Ritual de Luminosidade Facial" data-caption="Tratamento Facial Luminoso">
-            <span class="gallery-photo"><img src="assets/images/service-facial.jpg" alt="Tratamento facial relaxante em cabine branca"></span>
-            <span class="gallery-caption"><span class="gallery-cat">Rosto e Bem-Estar</span><span class="gallery-title">Ritual de Luminosidade Facial</span></span>
-          </button>
-          <button type="button" class="gallery-item reveal" data-category="rosto" data-title="Arquitetura Natural do Olhar" data-caption="Design de Sobrancelhas e Pestanas">
-            <span class="gallery-photo"><img src="assets/images/service-brows.jpg" alt="Sobrancelhas bem desenhadas e pestanas curvadas com naturalidade"></span>
-            <span class="gallery-caption"><span class="gallery-cat">Rosto e Bem-Estar</span><span class="gallery-title">Arquitetura Natural do Olhar</span></span>
-          </button>
-          <button type="button" class="gallery-item reveal" data-category="rosto" data-title="Head Spa e Óleo Morno de Marula" data-caption="Massagem de Couro Cabeludo">
-            <span class="gallery-photo"><img src="assets/images/service-scalp-spa.jpg" alt="Massagem relaxante no couro cabeludo junto a tigela dourada"></span>
-            <span class="gallery-caption"><span class="gallery-cat">Rosto e Bem-Estar</span><span class="gallery-title">Head Spa e Óleo Morno de Marula</span></span>
-          </button>
-          <button type="button" class="gallery-item reveal" data-category="rosto" data-title="Cuidado Delicado em Cera Morna" data-caption="Depilação com Cera Morna">
-            <span class="gallery-photo"><img src="assets/images/service-waxing.jpg" alt="Cera morna dourada e toalhas enroladas sobre mármore branco"></span>
-            <span class="gallery-caption"><span class="gallery-cat">Rosto e Bem-Estar</span><span class="gallery-title">Cuidado Delicado em Cera Morna</span></span>
-          </button>
-          <button type="button" class="gallery-item reveal" data-category="acabamento" data-title="Unhas Marfim com Folha Dourada" data-caption="Manicure e Pedicure Dourada">
-            <span class="gallery-photo"><img src="assets/images/service-nails.jpg" alt="Manicure em marfim leitoso com delicadas pontas douradas"></span>
-            <span class="gallery-caption"><span class="gallery-cat">Unhas e Maquilhagem</span><span class="gallery-title">Unhas Marfim com Folha Dourada</span></span>
-          </button>
-          <button type="button" class="gallery-item reveal" data-category="acabamento" data-title="Luz Champanhe para Noiva e Lobolo" data-caption="Maquilhagem para Eventos">
-            <span class="gallery-photo"><img src="assets/images/service-makeup.jpg" alt="Mulher moçambicana com maquilhagem luminosa natural"></span>
-            <span class="gallery-caption"><span class="gallery-cat">Unhas e Maquilhagem</span><span class="gallery-title">Luz Champanhe para Noiva e Lobolo</span></span>
-          </button>
-          <button type="button" class="gallery-item reveal" data-category="espaco" data-title="Sala de Chá e Acolhimento" data-caption="Espaço · Polana Cimento, Maputo">
-            <span class="gallery-photo"><img src="assets/images/atelier-detail.jpg" alt="Mesa de travertino com bule de cerâmica branca e vela em bandeja dourada"></span>
-            <span class="gallery-caption"><span class="gallery-cat">Espaço</span><span class="gallery-title">Sala de Chá e Acolhimento</span></span>
-          </button>
-          <button type="button" class="gallery-item reveal" data-category="espaco" data-title="Direção Artística no Ateliê" data-caption="Equipa · Casa Dourada Maputo">
-            <span class="gallery-photo"><img src="assets/images/portrait-atelier.jpg" alt="Diretora artística da Casa Dourada junto aos espelhos dourados"></span>
-            <span class="gallery-caption"><span class="gallery-cat">Espaço</span><span class="gallery-title">Direção Artística no Ateliê</span></span>
-          </button>
+          <button type="button" class="gallery-item reveal" data-category="espaco" data-title="Salão Principal em Arco Dourado" data-caption="Espaço · Polana Cimento, Maputo"><span class="gallery-photo"><img src="assets/images/hero-salon.jpg" alt="Salão principal da Casa Dourada"></span><span class="gallery-caption"><span class="gallery-cat">Espaço</span><span class="gallery-title">Salão Principal em Arco Dourado</span></span></button>
+          <button type="button" class="gallery-item reveal" data-category="cabelo" data-title="Tranças Knotless em Apanhado Alto" data-caption="Tranças e Penteados"><span class="gallery-photo"><img src="assets/images/service-braids.jpg" alt="Tranças knotless com anéis dourados"></span><span class="gallery-caption"><span class="gallery-cat">Cabelo</span><span class="gallery-title">Tranças Knotless em Apanhado Alto</span></span></button>
+          <button type="button" class="gallery-item reveal" data-category="cabelo" data-title="Elixir Botânico de Hidratação" data-caption="Corte e Hidratação Capilar"><span class="gallery-photo"><img src="assets/images/service-haircare.jpg" alt="Óleo botânico dourado sobre mármore branco"></span><span class="gallery-caption"><span class="gallery-cat">Cabelo</span><span class="gallery-title">Elixir Botânico de Hidratação</span></span></button>
+          <button type="button" class="gallery-item reveal" data-category="cabelo" data-title="Mechas em Mel e Luz Solar" data-caption="Coloração e Mechas Luminosas"><span class="gallery-photo"><img src="assets/images/service-color.jpg" alt="Ondas suaves com mechas mel dourado"></span><span class="gallery-caption"><span class="gallery-cat">Cabelo</span><span class="gallery-title">Mechas em Mel e Luz Solar</span></span></button>
+          <button type="button" class="gallery-item reveal" data-category="cabelo" data-title="Escova Polida de Movimento Leve" data-caption="Escova Modelada e Definição"><span class="gallery-photo"><img src="assets/images/service-blowout.jpg" alt="Escova modelada luminosa"></span><span class="gallery-caption"><span class="gallery-cat">Cabelo</span><span class="gallery-title">Escova Polida de Movimento Leve</span></span></button>
+          <button type="button" class="gallery-item reveal" data-category="cabelo" data-title="Cachos Naturais e Brilho Solar" data-caption="Cabelo Natural · Definição e Nutrição"><span class="gallery-photo"><img src="assets/images/gallery-styling.jpg" alt="Cachos naturais hidratados"></span><span class="gallery-caption"><span class="gallery-cat">Cabelo</span><span class="gallery-title">Cachos Naturais e Brilho Solar</span></span></button>
+          <button type="button" class="gallery-item reveal" data-category="rosto" data-title="Ritual de Luminosidade Facial" data-caption="Tratamento Facial Luminoso"><span class="gallery-photo"><img src="assets/images/service-facial.jpg" alt="Tratamento facial relaxante"></span><span class="gallery-caption"><span class="gallery-cat">Rosto e Bem-Estar</span><span class="gallery-title">Ritual de Luminosidade Facial</span></span></button>
+          <button type="button" class="gallery-item reveal" data-category="rosto" data-title="Arquitetura Natural do Olhar" data-caption="Design de Sobrancelhas e Pestanas"><span class="gallery-photo"><img src="assets/images/service-brows.jpg" alt="Sobrancelhas e pestanas naturais"></span><span class="gallery-caption"><span class="gallery-cat">Rosto e Bem-Estar</span><span class="gallery-title">Arquitetura Natural do Olhar</span></span></button>
+          <button type="button" class="gallery-item reveal" data-category="rosto" data-title="Head Spa e Óleo Morno de Marula" data-caption="Massagem de Couro Cabeludo"><span class="gallery-photo"><img src="assets/images/service-scalp-spa.jpg" alt="Massagem relaxante no couro cabeludo"></span><span class="gallery-caption"><span class="gallery-cat">Rosto e Bem-Estar</span><span class="gallery-title">Head Spa e Óleo Morno de Marula</span></span></button>
+          <button type="button" class="gallery-item reveal" data-category="rosto" data-title="Cuidado Delicado em Cera Morna" data-caption="Depilação com Cera Morna"><span class="gallery-photo"><img src="assets/images/service-waxing.jpg" alt="Cera morna dourada e toalhas"></span><span class="gallery-caption"><span class="gallery-cat">Rosto e Bem-Estar</span><span class="gallery-title">Cuidado Delicado em Cera Morna</span></span></button>
+          <button type="button" class="gallery-item reveal" data-category="acabamento" data-title="Unhas Marfim com Folha Dourada" data-caption="Manicure e Pedicure Dourada"><span class="gallery-photo"><img src="assets/images/service-nails.jpg" alt="Unhas marfim com pontas douradas"></span><span class="gallery-caption"><span class="gallery-cat">Unhas e Maquilhagem</span><span class="gallery-title">Unhas Marfim com Folha Dourada</span></span></button>
+          <button type="button" class="gallery-item reveal" data-category="acabamento" data-title="Luz Champanhe para Noiva e Lobolo" data-caption="Maquilhagem para Eventos"><span class="gallery-photo"><img src="assets/images/service-makeup.jpg" alt="Maquilhagem luminosa natural"></span><span class="gallery-caption"><span class="gallery-cat">Unhas e Maquilhagem</span><span class="gallery-title">Luz Champanhe para Noiva e Lobolo</span></span></button>
+          <button type="button" class="gallery-item reveal" data-category="espaco" data-title="Sala de Chá e Acolhimento" data-caption="Espaço · Polana Cimento, Maputo"><span class="gallery-photo"><img src="assets/images/atelier-detail.jpg" alt="Sala de chá com bule branco e bandeja dourada"></span><span class="gallery-caption"><span class="gallery-cat">Espaço</span><span class="gallery-title">Sala de Chá e Acolhimento</span></span></button>
+          <button type="button" class="gallery-item reveal" data-category="espaco" data-title="Direção Artística no Ateliê" data-caption="Equipa · Casa Dourada Maputo"><span class="gallery-photo"><img src="assets/images/portrait-atelier.jpg" alt="Diretora artística da Casa Dourada"></span><span class="gallery-caption"><span class="gallery-cat">Espaço</span><span class="gallery-title">Direção Artística no Ateliê</span></span></button>
         </div>
       </div>
     </section>
@@ -152,17 +127,11 @@
 
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" aria-hidden="true">
     <div class="lightbox-dialog">
-      <div class="lightbox-top">
-        <span class="lightbox-counter" id="lightboxCounter">01 / 14</span>
-        <button type="button" class="lightbox-btn" id="lightboxClose">Fechar</button>
-      </div>
+      <div class="lightbox-top"><span class="lightbox-counter" id="lightboxCounter">01 / 14</span><button type="button" class="lightbox-btn" id="lightboxClose">Fechar</button></div>
       <div class="lightbox-image-wrap"><img id="lightboxImage" src="" alt=""></div>
       <div class="lightbox-bottom">
         <div><span class="gallery-cat" id="lightboxCaption"></span><h3 id="lightboxTitle" style="font-size: 1.45rem;"></h3></div>
-        <div class="lightbox-actions">
-          <button type="button" class="lightbox-btn" id="lightboxPrev">Anterior</button>
-          <button type="button" class="lightbox-btn" id="lightboxNext">Seguinte</button>
-        </div>
+        <div class="lightbox-actions"><button type="button" class="lightbox-btn" id="lightboxPrev">Anterior</button><button type="button" class="lightbox-btn" id="lightboxNext">Seguinte</button></div>
       </div>
     </div>
   </div>
@@ -171,47 +140,16 @@
     <div class="container">
       <div class="footer-top-grid">
         <div>
-          <h3 class="footer-heading">Páginas</h3>
-          <ul class="footer-links">
-            <li><a href="index.html">Início</a></li>
-            <li><a href="servicos.html">Serviços</a></li>
-            <li><a href="sobre.html">Sobre</a></li>
-            <li><a href="galeria.html">Galeria</a></li>
-            <li><a href="marcacoes.html">Marcações</a></li>
-          </ul>
+          <a href="index.html" class="footer-brand"><img src="assets/images/logo-cd-badge.png" alt="Logo Casa Dourada" class="footer-logo-img"><span><span class="footer-brand-name">Casa Dourada</span><span class="footer-brand-sub">Ateliê de Beleza · Maputo</span></span></a>
+          <p>Salão de beleza feminino dedicado ao cuidado consciente, à calma e à hospitalidade em Moçambique.</p>
         </div>
-        <div>
-          <h3 class="footer-heading">Horário</h3>
-          <ul class="footer-links">
-            <li>Terça a Sábado: 08:30 – 19:00</li>
-            <li>Domingo: 10:00 – 16:00</li>
-            <li>Segunda-feira: Encerrado</li>
-          </ul>
-        </div>
-        <div>
-          <h3 class="footer-heading">Contacto</h3>
-          <ul class="footer-links">
-            <li>Av. Julius Nyerere, 1140</li>
-            <li>Polana Cimento, Maputo</li>
-            <li>+258 84 312 0890</li>
-            <li>reservas@casadourada.co.mz</li>
-          </ul>
-        </div>
+        <div><h3 class="footer-heading">Páginas</h3><ul class="footer-links"><li><a href="index.html">Início</a></li><li><a href="servicos.html">Serviços</a></li><li><a href="sobre.html">Sobre</a></li><li><a href="galeria.html">Galeria</a></li><li><a href="marcacoes.html">Marcações</a></li></ul></div>
+        <div><h3 class="footer-heading">Horário</h3><ul class="footer-links"><li>Terça a Sábado: 08:30 – 19:00</li><li>Domingo: 10:00 – 16:00</li><li>Segunda-feira: Encerrado</li></ul></div>
+        <div><h3 class="footer-heading">Contacto</h3><ul class="footer-links"><li>Av. Julius Nyerere, 1140</li><li>Polana Cimento, Maputo</li><li>+258 84 312 0890</li><li>reservas@casadourada.co.mz</li></ul></div>
       </div>
-      <div class="footer-wordmark-row">
-        <span class="footer-mega-wordmark">Casa Dourada</span>
-        <span class="footer-meta">Maputo, Moçambique · 2026</span>
-      </div>
+      <div class="footer-bottom"><span>Casa Dourada · Maputo, Moçambique</span><span>Todos os direitos reservados · 2026</span></div>
     </div>
   </footer>
-
-  <a href="marcacoes.html" class="final-curtain">
-    <img src="assets/images/atelier-detail.jpg" alt="Agendar na Casa Dourada">
-    <div class="final-curtain-content">
-      <h2>Inspirou-se? Agende a sua visita</h2>
-      <span class="btn btn-white"><span>Fazer Marcação</span></span>
-    </div>
-  </a>
 
   <script src="assets/js/main.js"></script>
 </body>

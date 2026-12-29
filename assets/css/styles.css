@@ -1,8 +1,10 @@
 /* ==========================================================================
    Casa Dourada — Ateliê de Beleza (Maputo, Moçambique)
-   Sistema editorial: exclusivamente Branco e Dourado, sem ícones.
-   Inspirado no minimalismo arquitetónico, geometria nítida e movimento
-   meditativo de ever.co.id — 100% responsivo sem estouro lateral.
+   Sistema visual editorial: exclusivamente Branco e Dourado, sem ícones de UI.
+   Síntese autoral inspirada em yukienatori-newyork.com (topbar, navbar com
+   logo oficial, hero acolhedor, cards de descoberta, rituais em destaque e
+   pedido rápido de reserva) + ever.co.id (geometria nítida, menu overlay,
+   blur-to-sharp, diretório sticky e FAQ 40/60).
    ========================================================================== */
 
 :root {
@@ -25,20 +27,19 @@
   --font-body: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
 
   --container-max: 1220px;
-  --header-height: 74px;
+  --topbar-height: 36px;
+  --header-height: 82px;
   --space-xl: 4.5rem;
-  --space-2xl: 6.5rem;
+  --space-2xl: 6rem;
 
-  /* Curvas cinemáticas inspiradas em Ever */
-  --ease-ever: cubic-bezier(0.16, 1, 0.3, 1);
-  --transition: 0.45s var(--ease-ever);
-  --shadow-soft: 0 24px 60px rgba(110, 82, 22, 0.11);
+  --ease-lux: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition: 0.42s var(--ease-lux);
+  --shadow-soft: 0 22px 54px rgba(110, 82, 22, 0.10);
+  --shadow-card: 0 12px 32px rgba(110, 82, 22, 0.06);
 }
 
-/* Reset e bloqueio estrito de rolagem horizontal */
-*,
-*::before,
-*::after {
+/* Reset e bloqueio rigoroso de rolagem horizontal */
+*, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -134,17 +135,17 @@ button {
 }
 
 .section-champagne {
-  background-color: var(--champagne);
+  background-color: var(--champagne-soft);
   border-top: 1px solid var(--gold-border);
   border-bottom: 1px solid var(--gold-border);
 }
 
-/* Tipografia editorial — geometria nítida e contrastes calmos */
+/* Tipografia editorial */
 h1, h2, h3, h4 {
   font-family: var(--font-display);
   font-weight: 400;
   color: var(--ink);
-  line-height: 1.14;
+  line-height: 1.15;
   letter-spacing: 0.015em;
   overflow-wrap: break-word;
 }
@@ -156,9 +157,9 @@ h1 em, h2 em, h3 em {
   font-size: 1.09em;
 }
 
-h1 { font-size: clamp(2.3rem, 5vw, 4.4rem); }
-h2 { font-size: clamp(1.95rem, 3.6vw, 3.1rem); }
-h3 { font-size: clamp(1.38rem, 2.2vw, 1.85rem); }
+h1 { font-size: clamp(2.25rem, 4.8vw, 4.25rem); }
+h2 { font-size: clamp(1.9rem, 3.4vw, 3rem); }
+h3 { font-size: clamp(1.32rem, 2vw, 1.75rem); }
 
 p {
   color: var(--ink-soft);
@@ -168,7 +169,7 @@ p {
 
 .lead {
   font-size: 1.02rem;
-  line-height: 1.85;
+  line-height: 1.84;
   color: var(--ink-soft);
 }
 
@@ -176,55 +177,56 @@ p {
   display: inline-block;
   font-size: 0.66rem;
   font-weight: 500;
-  letter-spacing: 0.26em;
+  letter-spacing: 0.25em;
   text-transform: uppercase;
   color: var(--gold-text);
-  margin-bottom: 0.9rem;
-}
-
-.eyebrow-light {
-  color: var(--champagne);
+  margin-bottom: 0.85rem;
 }
 
 .gold-divider {
   width: 60px;
   height: 1px;
   background-color: var(--gold);
-  margin: 1.35rem 0;
+  margin: 1.25rem 0;
 }
 
 .gold-divider-center {
-  margin: 1.35rem auto;
+  margin: 1.25rem auto;
 }
 
-/* Botões nítidos de 90° (border-radius: 0, inspirado em Ever) */
+.section-header-center {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 3.5rem;
+}
+
+.section-header-split {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+  margin-bottom: 3rem;
+  padding-bottom: 1.35rem;
+  border-bottom: 1px solid var(--gold-hairline);
+}
+
+/* Botões nítidos e elegantes (zero ícones) */
 .btn {
   position: relative;
   overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.95rem 2.2rem;
+  padding: 0.92rem 2.1rem;
   font-size: 0.68rem;
   font-weight: 500;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.21em;
   text-transform: uppercase;
   border: 1px solid transparent;
   border-radius: 0;
   text-align: center;
   max-width: 100%;
-  transition: background-color var(--transition), color var(--transition), border-color var(--transition);
-}
-
-.btn::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-color: var(--gold-deep);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.5s var(--ease-ever);
-  z-index: 0;
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition), transform var(--transition);
 }
 
 .btn span {
@@ -241,6 +243,7 @@ p {
 .btn-gold:hover {
   background-color: var(--gold-deep);
   border-color: var(--gold-deep);
+  transform: translateY(-2px);
 }
 
 .btn-white {
@@ -252,6 +255,7 @@ p {
 .btn-white:hover {
   background-color: var(--champagne);
   border-color: var(--champagne);
+  transform: translateY(-2px);
 }
 
 .btn-outline {
@@ -264,6 +268,20 @@ p {
   background-color: var(--gold);
   color: var(--white);
   border-color: var(--gold);
+  transform: translateY(-2px);
+}
+
+.btn-outline-white {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: var(--white);
+  border-color: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(6px);
+}
+
+.btn-outline-white:hover {
+  background-color: var(--white);
+  color: var(--gold-deep);
+  border-color: var(--white);
 }
 
 .text-link {
@@ -274,7 +292,7 @@ p {
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--gold-text);
-  padding-bottom: 0.3rem;
+  padding-bottom: 0.28rem;
 }
 
 .text-link::after {
@@ -285,8 +303,7 @@ p {
   width: 100%;
   height: 1px;
   background-color: var(--gold-border);
-  transform-origin: left;
-  transition: transform var(--transition), background-color var(--transition);
+  transition: background-color var(--transition), transform var(--transition);
 }
 
 .text-link:hover {
@@ -298,7 +315,7 @@ p {
   transform: scaleX(1.06);
 }
 
-/* Barra dourada de progresso no topo */
+/* Barra dourada de progresso de leitura */
 .scroll-progress {
   position: fixed;
   top: 0;
@@ -311,167 +328,198 @@ p {
 }
 
 /* ==========================================================================
-   Preloader Editorial Sutil (inspirado na cortina inicial de Ever)
+   Topbar Refinada (inspirada em yukienatori-newyork.com)
    ========================================================================== */
-.ever-preloader {
-  position: fixed;
-  inset: 0;
-  z-index: 3000;
-  background-color: var(--ivory);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1.5rem;
-  transition: opacity 0.8s var(--ease-ever), visibility 0.8s var(--ease-ever);
-}
-
-.ever-preloader.is-done {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.preloader-wordmark {
-  font-family: var(--font-display);
-  font-size: clamp(1.7rem, 3.8vw, 2.8rem);
-  letter-spacing: 0.32em;
+.topbar {
+  background-color: var(--gold-deep);
+  color: var(--white);
+  font-size: 0.64rem;
+  letter-spacing: 0.17em;
   text-transform: uppercase;
-  color: var(--gold-deep);
+  padding: 0.55rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
 }
 
-.preloader-track {
-  width: 160px;
-  height: 1px;
-  background-color: var(--gold-hairline);
-  position: relative;
-  overflow: hidden;
+.topbar-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem 2rem;
+  flex-wrap: wrap;
 }
 
-.preloader-bar {
-  position: absolute;
-  inset: 0;
-  background-color: var(--gold);
-  transform: scaleX(0);
-  transform-origin: left;
-  animation: preloaderFill 0.75s var(--ease-ever) forwards;
+.topbar-group {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
 }
 
-@keyframes preloaderFill {
-  to { transform: scaleX(1); }
+.topbar a {
+  color: var(--white);
+}
+
+.topbar a:hover {
+  color: var(--champagne);
 }
 
 /* ==========================================================================
-   Cabeçalho Minimalista de 3 Zonas (inspirado em ever.co.id — zero ícones)
-   Esquerda: MENU | Centro: CASA DOURADA | Direita: MARCAÇÕES
+   Navbar Branca com Logo Oficial CD + 5 Links + Menu Overlay
    ========================================================================== */
 .site-header {
-  position: fixed;
+  position: sticky;
   top: 0;
-  left: 0;
-  right: 0;
-  height: var(--header-height);
   z-index: 1500;
-  display: flex;
-  align-items: center;
-  background-color: rgba(255, 255, 255, 0.88);
+  height: var(--header-height);
+  background-color: rgba(255, 255, 255, 0.97);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--gold-hairline);
-  transition: background-color var(--transition), border-color var(--transition);
-}
-
-.site-header.is-transparent {
-  background-color: rgba(252, 249, 243, 0.14);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border-bottom-color: rgba(255, 255, 255, 0.28);
-}
-
-.site-header.is-transparent .header-btn,
-.site-header.is-transparent .header-brand,
-.site-header.is-transparent .header-cta {
-  color: var(--white);
-  text-shadow: 0 1px 14px rgba(44, 36, 22, 0.35);
-}
-
-.site-header.is-transparent .header-cta {
-  border-bottom-color: rgba(255, 255, 255, 0.65);
+  transition: height var(--transition), box-shadow var(--transition);
 }
 
 .site-header.is-scrolled {
-  background-color: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom-color: var(--gold-hairline);
+  height: 70px;
+  box-shadow: 0 10px 30px rgba(110, 82, 22, 0.08);
 }
 
-.header-grid {
-  width: 100%;
-  max-width: 1440px;
-  margin: 0 auto;
-  padding: 0 2rem;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: 1rem;
-}
-
-.header-left {
+.header-inner {
+  height: 100%;
   display: flex;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: space-between;
   gap: 1.5rem;
 }
 
-.header-btn {
-  font-size: 0.68rem;
-  font-weight: 500;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--gold-deep);
-  padding: 0.45rem 0;
-  white-space: nowrap;
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 0;
+  flex-shrink: 0;
 }
 
-.header-btn:hover {
-  opacity: 0.68;
+.brand-logo-img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  flex-shrink: 0;
+  transition: width var(--transition), height var(--transition);
 }
 
-.header-brand {
+.site-header.is-scrolled .brand-logo-img {
+  width: 42px;
+  height: 42px;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.brand-name {
   font-family: var(--font-display);
   font-size: 1.38rem;
-  letter-spacing: 0.26em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--ink);
-  text-align: center;
   white-space: nowrap;
 }
 
-.header-right {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
+.brand-sub {
+  font-size: 0.54rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold-text);
+  margin-top: 0.32rem;
+  white-space: nowrap;
 }
 
-.header-cta {
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.nav-link {
+  position: relative;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  padding: 0.35rem 0;
+  white-space: nowrap;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background-color: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition);
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--gold-text);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  transform: scaleX(1);
+}
+
+.header-actions-group {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+.nav-cta {
+  padding: 0.72rem 1.45rem;
+  background-color: var(--gold);
+  color: var(--white);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background-color var(--transition);
+}
+
+.nav-cta:hover {
+  background-color: var(--gold-deep);
+}
+
+.menu-open-btn {
+  padding: 0.6rem 1.05rem;
+  border: 1px solid var(--gold-border);
   font-size: 0.66rem;
   font-weight: 500;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--gold-text);
-  padding-bottom: 0.22rem;
-  border-bottom: 1px solid var(--gold-border);
+  background-color: var(--white);
   white-space: nowrap;
+  transition: all var(--transition);
 }
 
-.header-cta:hover {
-  opacity: 0.7;
+.menu-open-btn:hover {
+  background-color: var(--ivory);
+  border-color: var(--gold);
 }
 
 /* ==========================================================================
-   Menu Overlay em Ecrã Inteiro (Dourado Antigo & Branco — inspirado em Ever)
-   Esquerda: / Páginas | Direita: Diretório 001–010 dos serviços
+   Menu Overlay em Ecrã Inteiro (Dourado Antigo e Branco com Logo CD)
    ========================================================================== */
 .menu-overlay {
   position: fixed;
@@ -482,7 +530,7 @@ p {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.55s var(--ease-ever), visibility 0.55s var(--ease-ever);
+  transition: opacity 0.5s var(--ease-lux), visibility 0.5s var(--ease-lux);
   overflow-y: auto;
   overflow-x: hidden;
 }
@@ -502,11 +550,31 @@ p {
   justify-content: space-between;
   align-items: center;
   background-color: var(--gold-deep);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
   z-index: 2;
 }
 
-.menu-overlay-close {
+.menu-overlay-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.menu-overlay-logo img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.menu-overlay-brand {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.menu-overlay-btn {
   font-size: 0.68rem;
   font-weight: 500;
   letter-spacing: 0.24em;
@@ -515,18 +583,10 @@ p {
   padding: 0.45rem 0;
 }
 
-.menu-overlay-brand {
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  color: var(--white);
-}
-
 .menu-overlay-body {
-  max-width: 1360px;
+  max-width: 1320px;
   margin: 0 auto;
-  padding: 3.5rem 2rem 4rem;
+  padding: 3.25rem 2rem 4rem;
   display: grid;
   grid-template-columns: 0.44fr 0.56fr;
   gap: 4.5rem;
@@ -538,31 +598,29 @@ p {
   letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--champagne);
-  margin-bottom: 1.15rem;
+  margin-bottom: 1.1rem;
   display: block;
 }
 
 .overlay-title {
   font-family: var(--font-display);
-  font-size: clamp(2.6rem, 5vw, 4.4rem);
+  font-size: clamp(2.5rem, 4.8vw, 4rem);
   letter-spacing: 0.06em;
   color: var(--white);
   line-height: 1;
-  margin-bottom: 2.5rem;
+  margin-bottom: 2.25rem;
 }
 
 .overlay-pages {
   list-style: none;
   display: grid;
   gap: 0.85rem;
-  margin-bottom: 2.75rem;
+  margin-bottom: 2.5rem;
 }
 
 .overlay-pages a {
   display: inline-block;
-  font-family: var(--font-body);
   font-size: 0.9rem;
-  font-weight: 400;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.88);
@@ -575,15 +633,15 @@ p {
 }
 
 .overlay-booking-box {
-  padding-top: 2rem;
+  padding-top: 1.85rem;
   border-top: 1px solid rgba(255, 255, 255, 0.22);
   display: grid;
-  gap: 0.65rem;
+  gap: 0.55rem;
 }
 
 .overlay-booking-box p {
-  color: rgba(255, 255, 255, 0.8);
-  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.86rem;
 }
 
 .overlay-directory {
@@ -597,16 +655,16 @@ p {
 
 .overlay-dir-row a {
   display: grid;
-  grid-template-columns: 52px 1fr auto;
+  grid-template-columns: 50px 1fr auto;
   align-items: baseline;
   gap: 1rem;
-  padding: 1rem 0;
+  padding: 0.95rem 0;
   color: var(--white);
-  transition: padding-left var(--transition), background-color var(--transition);
+  transition: padding-left var(--transition);
 }
 
 .overlay-dir-row a:hover {
-  padding-left: 0.75rem;
+  padding-left: 0.7rem;
 }
 
 .overlay-dir-num {
@@ -618,8 +676,7 @@ p {
 
 .overlay-dir-name {
   font-family: var(--font-display);
-  font-size: 1.25rem;
-  letter-spacing: 0.02em;
+  font-size: 1.2rem;
 }
 
 .overlay-dir-cat {
@@ -631,613 +688,412 @@ p {
 }
 
 /* ==========================================================================
-   Hero Sticky Full-Bleed + Citação Revelada ao Deslizar (inspirado em Ever)
+   Hero Editorial com Logo Oficial + Acolhimento Sereno (Yuki Enatori × Ever)
    ========================================================================== */
-.hero-ever-scroll {
+.hero-salon {
   position: relative;
-  height: 185vh;
-  min-height: 1120px;
-  max-height: 1620px;
-  background-color: var(--ivory);
-}
-
-.hero-ever-sticky {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  min-height: 600px;
-  width: 100%;
-  overflow: hidden;
+  min-height: min(690px, calc(100vh - var(--header-height) - var(--topbar-height)));
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
+  background-color: var(--ivory);
 }
 
-.hero-ever-bg {
+.hero-salon-bg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center;
-  transform: scale(var(--hero-scale, 1.03));
-  transition: transform 0.25s ease-out;
+  transform: scale(1.03);
+  animation: heroBreath 18s ease-in-out infinite alternate;
 }
 
-.hero-ever-scrim {
+@keyframes heroBreath {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.07); }
+}
+
+.hero-salon-scrim {
   position: absolute;
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(64, 48, 16, 0.42) 0%,
-    rgba(64, 48, 16, 0.28) 45%,
-    rgba(110, 82, 22, var(--hero-fade, 0.42)) 100%
+    rgba(64, 48, 16, 0.44) 0%,
+    rgba(78, 58, 18, 0.48) 55%,
+    rgba(110, 82, 22, 0.62) 100%
   );
   pointer-events: none;
 }
 
-.hero-ever-stage {
+.hero-salon-content {
   position: relative;
   z-index: 2;
-  width: 100%;
-  max-width: 900px;
-  padding: 0 2rem;
+  max-width: 780px;
+  padding: 4.5rem 2rem;
   text-align: center;
   color: var(--white);
 }
 
-.hero-ever-headline {
-  transition: opacity 0.35s ease, transform 0.35s ease;
-  opacity: var(--hero-headline-opacity, 1);
-  transform: translateY(var(--hero-headline-y, 0px));
+.hero-logo-crest {
+  width: 82px;
+  height: 82px;
+  object-fit: contain;
+  margin: 0 auto 1.6rem;
+  box-shadow: 0 14px 36px rgba(44, 36, 22, 0.25);
+  border-radius: 50%;
 }
 
-.hero-ever-headline h1 {
-  color: var(--white);
-  font-size: clamp(2.5rem, 6vw, 5.2rem);
-  line-height: 1.08;
-  text-shadow: 0 4px 32px rgba(44, 36, 22, 0.35);
-}
-
-.hero-ever-headline .eyebrow {
+.hero-salon-content .eyebrow {
   color: var(--champagne);
-  margin-bottom: 1.1rem;
+  margin-bottom: 0.9rem;
 }
 
-.hero-ever-quote {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 0 2rem;
-  opacity: var(--hero-quote-opacity, 0);
-  transform: translateY(var(--hero-quote-y, 26px));
-  pointer-events: none;
-}
-
-.hero-ever-quote blockquote {
-  font-family: var(--font-editorial);
-  font-style: italic;
-  font-size: clamp(1.7rem, 3.6vw, 2.95rem);
-  line-height: 1.3;
+.hero-salon-content h1 {
   color: var(--white);
-  max-width: 720px;
-  text-shadow: 0 4px 28px rgba(44, 36, 22, 0.42);
+  margin-bottom: 1.2rem;
+  text-shadow: 0 4px 28px rgba(44, 36, 22, 0.35);
 }
 
-.hero-ever-quote cite {
-  display: block;
-  margin-top: 1.25rem;
-  font-family: var(--font-body);
-  font-style: normal;
-  font-size: 0.66rem;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: var(--champagne);
-}
-
-.scroll-cue {
-  position: absolute;
-  bottom: 2.25rem;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 3;
-  text-align: center;
-  font-size: 0.62rem;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
+.hero-salon-content p {
   color: rgba(255, 255, 255, 0.92);
-  transition: opacity 0.35s ease;
-  opacity: var(--hero-headline-opacity, 1);
+  font-size: 1rem;
+  line-height: 1.82;
+  max-width: 600px;
+  margin: 0 auto 2.3rem;
 }
 
-.scroll-cue::after {
-  content: "";
-  display: block;
-  width: 1px;
-  height: 30px;
-  background-color: rgba(255, 255, 255, 0.72);
-  margin: 0.6rem auto 0;
-  animation: cuePulse 2.2s ease-in-out infinite;
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem 1.25rem;
 }
 
-@keyframes cuePulse {
-  0%, 100% { transform: scaleY(0.65); opacity: 0.55; transform-origin: top; }
-  50% { transform: scaleY(1); opacity: 1; transform-origin: top; }
-}
-
-/* ==========================================================================
-   Colagem Editorial com Foco Progressivo (Blur-to-Sharp, inspirado em Ever)
-   ========================================================================== */
-.collage-section {
-  position: relative;
-  padding: 7.5rem 0;
-  background-color: var(--ivory);
-  border-bottom: 1px solid var(--gold-hairline);
-  overflow: hidden;
-}
-
-.collage-grid {
-  display: grid;
-  grid-template-columns: 0.28fr 0.44fr 0.28fr;
-  gap: 2rem;
-  align-items: center;
-}
-
-.collage-col {
-  display: grid;
-  gap: 2rem;
-  min-width: 0;
-}
-
-.collage-tile {
-  overflow: hidden;
-  border: 1px solid var(--gold-hairline);
-  background-color: var(--white);
-}
-
-.collage-tile img {
-  width: 100%;
-  aspect-ratio: 4 / 3.4;
-  object-fit: cover;
-  filter: sepia(0.14) saturate(0.92);
-  transition: transform 1s var(--ease-ever), filter 0.8s ease;
-}
-
-.collage-tile:hover img {
-  transform: scale(1.05);
-  filter: sepia(0) saturate(1);
-}
-
-.collage-center {
-  text-align: center;
-  padding: 2rem 1rem;
-  min-width: 0;
-}
-
-.collage-statement {
-  font-family: var(--font-body);
-  font-weight: 300;
-  font-size: clamp(1.35rem, 2.7vw, 2.2rem);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  line-height: 1.45;
-  color: var(--ink);
-  margin: 0.75rem 0 1.25rem;
-}
-
-/* Animação blur-to-sharp inspirada em Ever */
-.blur-reveal {
-  opacity: 0;
-  filter: blur(8px);
-  transform: translateY(18px);
-  transition: opacity 0.9s var(--ease-ever), filter 0.95s var(--ease-ever), transform 0.9s var(--ease-ever);
-}
-
-.blur-reveal.is-visible {
-  opacity: 1;
-  filter: blur(0);
-  transform: translateY(0);
-}
-
-/* ==========================================================================
-   Diagrama Interativo com Hotspots 01–06 + Marquee Gigante Ultra-Lento
-   (Inspirado diretamente na secção assinatura de ever.co.id)
-   ========================================================================== */
-.hotspot-section {
-  position: relative;
-  padding: 6.5rem 0;
-  background-color: var(--champagne-soft);
+/* Marquee editorial ultra-lento (inspirado em Ever) */
+.marquee-band {
+  background-color: var(--champagne);
   border-bottom: 1px solid var(--gold-border);
   overflow: hidden;
-}
-
-.giant-marquee {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  right: 0;
-  transform: translateY(-50%);
-  overflow: hidden;
-  pointer-events: none;
+  padding: 0.95rem 0;
   user-select: none;
-  z-index: 0;
 }
 
-.giant-marquee-track {
+.marquee-track {
   display: flex;
   width: max-content;
-  animation: slowMarquee 105s linear infinite;
+  animation: slowTicker 48s linear infinite;
 }
 
-.giant-marquee-text {
-  font-family: var(--font-display);
-  font-size: clamp(4.5rem, 11vw, 9.5rem);
-  letter-spacing: 0.08em;
+.marquee-band:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 2.25rem;
+  padding-right: 2.25rem;
+}
+
+.marquee-item {
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: rgba(169, 129, 45, 0.11);
+  color: var(--gold-deep);
   white-space: nowrap;
-  padding-right: 4rem;
-  line-height: 1;
 }
 
-@keyframes slowMarquee {
+.marquee-sep {
+  display: inline-block;
+  width: 20px;
+  height: 1px;
+  background-color: var(--gold-border);
+}
+
+@keyframes slowTicker {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
 
-.hotspot-layout {
-  position: relative;
-  z-index: 2;
+/* ==========================================================================
+   Grelha de Descoberta em 6 Cards (Inspirado em yukienatori-newyork.com)
+   ========================================================================== */
+.category-cards-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.48fr) minmax(0, 0.52fr);
-  gap: 3.5rem;
-  align-items: center;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.85rem;
 }
 
-/* Cartão branco flutuante atualizado dinamicamente ao clicar nos pins */
-.hotspot-card {
+.category-card {
+  position: relative;
   background-color: var(--white);
-  border: 1px solid var(--gold-border);
-  padding: 2.25rem;
-  box-shadow: var(--shadow-soft);
-  min-width: 0;
-}
-
-.hotspot-card-head {
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-  margin-bottom: 1.4rem;
-}
-
-.hotspot-thumb {
-  width: 84px;
-  height: 84px;
-  object-fit: cover;
   border: 1px solid var(--gold-hairline);
-  flex-shrink: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
 }
 
-.hotspot-code {
-  font-size: 0.64rem;
-  letter-spacing: 0.22em;
+.category-card:hover {
+  border-color: var(--gold-border);
+  box-shadow: var(--shadow-soft);
+  transform: translateY(-4px);
+}
+
+.category-card-photo {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-bottom: 1px solid var(--gold-hairline);
+}
+
+.category-card-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s var(--ease-lux);
+}
+
+.category-card:hover .category-card-photo img {
+  transform: scale(1.055);
+}
+
+.category-card-body {
+  padding: 1.65rem 1.75rem 1.85rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.category-card-title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--ink);
+}
+
+.category-card-sub {
+  display: block;
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--gold-text);
   margin-bottom: 0.2rem;
-  display: block;
 }
 
-.hotspot-title {
-  font-family: var(--font-display);
-  font-size: 1.65rem;
-  color: var(--ink);
+/* ==========================================================================
+   Cards de Rituais em Destaque com Preço e Botão (Yuki Enatori Style)
+   ========================================================================== */
+.signature-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.65rem;
 }
 
-.hotspot-desc {
-  font-size: 0.9rem;
-  line-height: 1.75;
-  margin-bottom: 1.35rem;
-}
-
-.hotspot-links {
+.ritual-card {
+  background-color: var(--white);
+  border: 1px solid var(--gold-hairline);
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 0.95rem;
-  padding-top: 1.15rem;
-  border-top: 1px solid var(--gold-hairline);
-  margin-bottom: 1.5rem;
+  flex-direction: column;
+  min-width: 0;
+  transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
 }
 
-.hotspot-links a {
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
+.ritual-card:hover {
+  border-color: var(--gold-border);
+  box-shadow: var(--shadow-card);
+  transform: translateY(-4px);
+}
+
+.ritual-card-photo {
+  aspect-ratio: 4 / 3.2;
+  overflow: hidden;
+  border-bottom: 1px solid var(--gold-hairline);
+}
+
+.ritual-card-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.85s var(--ease-lux);
+}
+
+.ritual-card:hover .ritual-card-photo img {
+  transform: scale(1.05);
+}
+
+.ritual-card-body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.ritual-duration {
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
   color: var(--gold-text);
+  margin-bottom: 0.45rem;
 }
 
-.hotspot-links a:hover {
-  color: var(--ink);
-  text-decoration: underline;
-  text-underline-offset: 4px;
+.ritual-card h3 {
+  font-size: 1.32rem;
+  line-height: 1.25;
+  margin-bottom: 0.65rem;
 }
 
-.hotspot-pipe {
-  color: var(--gold-border);
+.ritual-card p {
+  font-size: 0.84rem;
+  line-height: 1.65;
+  margin-bottom: 1.25rem;
+  flex: 1;
 }
 
-.hotspot-pin-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
+.ritual-price {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--gold-text);
+  margin-bottom: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--gold-hairline);
 }
 
-.hotspot-stage {
-  position: relative;
+.ritual-card .btn {
+  width: 100%;
+  padding: 0.78rem 1rem;
+}
+
+/* ==========================================================================
+   Split Editorial de Origem ("Da Tradição Botânica a Maputo")
+   ========================================================================== */
+.split-editorial {
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  gap: 4.5rem;
+  align-items: center;
+}
+
+.sharp-frame {
   border: 1px solid var(--gold-border);
   padding: 12px;
   background-color: var(--white);
   box-shadow: var(--shadow-soft);
-  min-width: 0;
 }
 
-.hotspot-stage-inner {
-  position: relative;
-  aspect-ratio: 4 / 4.25;
-  overflow: hidden;
-}
-
-.hotspot-main-img {
+.sharp-frame img {
   width: 100%;
-  height: 100%;
+  aspect-ratio: 4 / 4.2;
   object-fit: cover;
-  transition: opacity 0.55s var(--ease-ever), transform 0.9s var(--ease-ever);
 }
 
-.hotspot-pin {
-  position: relative;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 1px solid var(--gold-border);
-  background-color: var(--white);
-  color: var(--gold-text);
+.signature-block {
+  margin-top: 2rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--gold-hairline);
+}
+
+.signature-name {
   font-family: var(--font-editorial);
-  font-size: 0.95rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: all var(--transition);
+  font-style: italic;
+  font-size: 1.68rem;
+  color: var(--ink);
 }
 
-.hotspot-pin.is-active {
-  background-color: var(--gold);
-  border-color: var(--gold);
-  color: var(--white);
-  box-shadow: 0 0 0 5px rgba(169, 129, 45, 0.18);
+.signature-role {
+  font-size: 0.64rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-text);
+  margin-top: 0.2rem;
 }
 
-.hotspot-pin:hover:not(.is-active) {
-  border-color: var(--gold);
-  color: var(--gold-deep);
-}
-
-/* ==========================================================================
-   Split Editorial Assimétrico (inspirado em section_endless)
-   ========================================================================== */
-.endless-split {
+/* Faixa de Reconhecimento / Depoimentos (Dourado & Branco) */
+.testimonials-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.5fr) minmax(0, 0.5fr);
-  background-color: var(--white);
-  border-bottom: 1px solid var(--gold-hairline);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.85rem;
 }
 
-.endless-copy {
-  padding: 5.5rem 4rem 5.5rem max(2rem, calc((100vw - var(--container-max)) / 2 + 2rem));
+.testimonial-card {
+  background-color: var(--white);
+  border: 1px solid var(--gold-hairline);
+  padding: 2.25rem 2rem;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
+  justify-content: space-between;
   min-width: 0;
 }
 
-.endless-statement {
-  font-family: var(--font-body);
-  font-weight: 300;
-  font-size: clamp(1.55rem, 2.8vw, 2.4rem);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  line-height: 1.3;
+.testimonial-quote {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 1.25rem;
+  line-height: 1.55;
   color: var(--ink);
-  margin: 0.75rem 0 1.35rem;
+  margin-bottom: 1.35rem;
 }
 
-.endless-copy p {
-  max-width: 440px;
-  margin-bottom: 2.2rem;
+.testimonial-author {
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-text);
 }
 
-.endless-media {
-  position: relative;
-  min-height: 520px;
-  overflow: hidden;
-  border-left: 1px solid var(--gold-hairline);
-}
-
-.endless-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 1.2s var(--ease-ever);
-}
-
-.endless-split:hover .endless-media img {
-  transform: scale(1.035);
-}
-
-/* ==========================================================================
-   Cartão de Destaque Expansivo ("O seu momento de luz começa aqui")
-   ========================================================================== */
-.glow-curtain {
-  position: relative;
-  padding: 6.5rem 0;
-  background-color: var(--ivory);
-  border-bottom: 1px solid var(--gold-hairline);
-  overflow: hidden;
-}
-
-.glow-curtain-bg {
-  position: absolute;
-  inset: 0;
-  background-image: url('../images/atelier-detail.jpg');
-  background-size: cover;
-  background-position: center;
-  opacity: 0.34;
-  filter: sepia(0.18);
-  transform: scale(var(--glow-scale, 1.04));
-  pointer-events: none;
-}
-
-.glow-card {
-  position: relative;
-  z-index: 2;
-  max-width: 640px;
-  margin: 0 auto;
-  background-color: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--gold-border);
-  padding: 4.25rem 3.25rem;
-  text-align: center;
-  box-shadow: var(--shadow-soft);
-}
-
-.glow-inset-photo {
-  width: 168px;
-  height: 112px;
-  object-fit: cover;
-  margin: 0 auto 1.75rem;
-  border: 1px solid var(--gold-hairline);
-}
-
-.glow-card h2 {
-  margin-bottom: 1rem;
-}
-
-.glow-card p {
-  max-width: 440px;
-  margin: 0 auto 2rem;
-}
-
-/* ==========================================================================
-   FAQ Split 40/60 com Sticky Left (inspirado em ever.co.id)
-   ========================================================================== */
-.faq-split {
+/* Secção de Pedido Rápido de Marcação (inspirada em yukienatori-newyork.com) */
+.quick-booking-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.38fr) minmax(0, 0.62fr);
-  gap: 4.5rem;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 3.5rem;
   align-items: start;
 }
 
-.faq-side {
-  position: sticky;
-  top: calc(var(--header-height) + 2.5rem);
+.quick-contact-card {
+  padding-right: 1rem;
   min-width: 0;
 }
 
-.faq-side h2 {
-  margin-bottom: 1rem;
+.quick-info-list {
+  list-style: none;
+  margin-top: 1.75rem;
+  border-top: 1px solid var(--gold-hairline);
 }
 
-.faq-side p {
-  margin-bottom: 1.85rem;
-  max-width: 320px;
-}
-
-.faq-list {
-  border-top: 1px solid var(--gold-border);
-  min-width: 0;
-}
-
-.faq-item {
+.quick-info-list li {
+  padding: 0.95rem 0;
   border-bottom: 1px solid var(--gold-hairline);
-}
-
-.faq-trigger {
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1.25rem;
-  padding: 1.45rem 0;
-  text-align: left;
-  font-size: 0.78rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink);
-  transition: color var(--transition);
-}
-
-.faq-trigger:hover {
-  color: var(--gold-text);
-}
-
-.faq-indicator {
-  position: relative;
-  width: 14px;
-  height: 14px;
-  flex-shrink: 0;
-}
-
-.faq-indicator::before,
-.faq-indicator::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 0;
-  width: 100%;
-  height: 1px;
-  background-color: var(--gold-text);
-  transition: transform var(--transition), opacity var(--transition);
-}
-
-.faq-indicator::after {
-  transform: rotate(90deg);
-}
-
-.faq-item.is-open .faq-indicator::after {
-  transform: rotate(0deg);
-  opacity: 0;
-}
-
-.faq-panel {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.45s var(--ease-ever);
-}
-
-.faq-panel-inner {
-  padding-bottom: 1.55rem;
+  font-size: 0.9rem;
   color: var(--ink-soft);
-  font-size: 0.92rem;
-  line-height: 1.75;
+}
+
+.quick-info-label {
+  display: block;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-text);
+  margin-bottom: 0.2rem;
 }
 
 /* ==========================================================================
    Cabeçalho das Páginas Internas
    ========================================================================== */
 .page-hero {
-  padding: calc(var(--header-height) + 4.5rem) 0 4rem;
+  padding: 4.75rem 0 3.75rem;
   background: linear-gradient(180deg, var(--ivory) 0%, var(--white) 100%);
   border-bottom: 1px solid var(--gold-hairline);
   text-align: center;
 }
 
 .page-hero h1 {
-  margin-bottom: 1rem;
+  margin-bottom: 0.95rem;
 }
 
 .page-hero .lead {
@@ -1246,7 +1102,7 @@ p {
 }
 
 /* ==========================================================================
-   Página Serviços — Diretório Sticky 50/50 (Inspirado em ever.co.id/services)
+   Página Serviços — Diretório Sticky 50/50 + Filtros + Tabela
    ========================================================================== */
 .service-filter-bar {
   display: flex;
@@ -1281,13 +1137,13 @@ p {
 .ever-directory-layout {
   display: grid;
   grid-template-columns: minmax(0, 0.42fr) minmax(0, 0.58fr);
-  gap: 4.5rem;
+  gap: 4.25rem;
   align-items: start;
 }
 
 .ever-sticky-preview {
   position: sticky;
-  top: calc(var(--header-height) + 2.25rem);
+  top: calc(var(--header-height) + 2rem);
   border: 1px solid var(--gold-border);
   padding: 12px;
   background-color: var(--white);
@@ -1297,7 +1153,7 @@ p {
 
 .ever-preview-frame {
   position: relative;
-  aspect-ratio: 4 / 4.6;
+  aspect-ratio: 4 / 4.5;
   overflow: hidden;
   background-color: var(--ivory);
 }
@@ -1306,11 +1162,11 @@ p {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: opacity 0.45s var(--ease-ever), transform 0.8s var(--ease-ever);
+  transition: opacity 0.4s var(--ease-lux);
 }
 
 .ever-preview-meta {
-  padding: 1.15rem 0.25rem 0.25rem;
+  padding: 1.1rem 0.25rem 0.2rem;
   display: flex;
   justify-content: space-between;
   align-items: baseline;
@@ -1321,7 +1177,7 @@ p {
 
 .ever-preview-title {
   font-family: var(--font-display);
-  font-size: 1.32rem;
+  font-size: 1.3rem;
   color: var(--ink);
 }
 
@@ -1353,12 +1209,12 @@ p {
 .ever-dir-item:hover,
 .ever-dir-item.is-active {
   border-bottom-color: var(--gold);
-  padding-left: 0.6rem;
+  padding-left: 0.55rem;
 }
 
 .ever-dir-top {
   display: grid;
-  grid-template-columns: 56px 1fr auto;
+  grid-template-columns: 52px 1fr auto;
   align-items: baseline;
   gap: 0.85rem 1.1rem;
   margin-bottom: 0.6rem;
@@ -1373,7 +1229,7 @@ p {
 
 .ever-dir-name {
   font-family: var(--font-display);
-  font-size: clamp(1.45rem, 2.3vw, 1.9rem);
+  font-size: clamp(1.42rem, 2.2vw, 1.85rem);
   color: var(--ink);
   line-height: 1.18;
 }
@@ -1384,20 +1240,19 @@ p {
   text-transform: uppercase;
   color: var(--gold-text);
   border: 1px solid var(--gold-hairline);
-  padding: 0.25rem 0.55rem;
+  padding: 0.22rem 0.55rem;
   white-space: nowrap;
 }
 
 .ever-dir-desc {
-  padding-left: 72px;
+  padding-left: 68px;
   font-size: 0.9rem;
   line-height: 1.72;
-  color: var(--ink-soft);
   margin-bottom: 1rem;
 }
 
 .ever-dir-meta {
-  padding-left: 72px;
+  padding-left: 68px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -1412,7 +1267,6 @@ p {
   color: var(--gold-text);
 }
 
-/* Tabela comparativa */
 .menu-table-wrap {
   width: 100%;
   max-width: 100%;
@@ -1427,9 +1281,8 @@ p {
   min-width: 620px;
 }
 
-.menu-table th,
-.menu-table td {
-  padding: 1.15rem 1.35rem;
+.menu-table th, .menu-table td {
+  padding: 1.12rem 1.35rem;
   text-align: left;
   border-bottom: 1px solid var(--gold-hairline);
 }
@@ -1450,7 +1303,7 @@ p {
 
 .menu-table td.col-name {
   font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-size: 1.24rem;
   color: var(--ink);
 }
 
@@ -1461,53 +1314,12 @@ p {
 }
 
 /* ==========================================================================
-   Sobre — Editorial Split, Testemunhos Frosted & Equipa
+   Sobre — Princípios, Equipa e FAQ 40/60
    ========================================================================== */
-.split-editorial {
-  display: grid;
-  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
-  gap: 4.5rem;
-  align-items: center;
-}
-
-.sharp-frame {
-  border: 1px solid var(--gold-border);
-  padding: 12px;
-  background-color: var(--white);
-  box-shadow: var(--shadow-soft);
-}
-
-.sharp-frame img {
-  width: 100%;
-  aspect-ratio: 4 / 4.4;
-  object-fit: cover;
-}
-
-.signature-block {
-  margin-top: 2rem;
-  padding-top: 1.35rem;
-  border-top: 1px solid var(--gold-hairline);
-}
-
-.signature-name {
-  font-family: var(--font-editorial);
-  font-style: italic;
-  font-size: 1.65rem;
-  color: var(--ink);
-}
-
-.signature-role {
-  font-size: 0.64rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--gold-text);
-  margin-top: 0.2rem;
-}
-
 .values-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2rem;
+  gap: 1.85rem;
 }
 
 .value-item {
@@ -1568,8 +1380,95 @@ p {
   gap: 0.8rem;
 }
 
+.faq-split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.38fr) minmax(0, 0.62fr);
+  gap: 4.5rem;
+  align-items: start;
+}
+
+.faq-side {
+  position: sticky;
+  top: calc(var(--header-height) + 2.25rem);
+  min-width: 0;
+}
+
+.faq-side p {
+  margin: 0.85rem 0 1.75rem;
+  max-width: 320px;
+}
+
+.faq-list {
+  border-top: 1px solid var(--gold-border);
+  min-width: 0;
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--gold-hairline);
+}
+
+.faq-trigger {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.4rem 0;
+  text-align: left;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+  transition: color var(--transition);
+}
+
+.faq-trigger:hover {
+  color: var(--gold-text);
+}
+
+.faq-indicator {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.faq-indicator::before,
+.faq-indicator::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: var(--gold-text);
+  transition: transform var(--transition), opacity var(--transition);
+}
+
+.faq-indicator::after {
+  transform: rotate(90deg);
+}
+
+.faq-item.is-open .faq-indicator::after {
+  transform: rotate(0deg);
+  opacity: 0;
+}
+
+.faq-panel {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.45s var(--ease-lux);
+}
+
+.faq-panel-inner {
+  padding-bottom: 1.5rem;
+  font-size: 0.92rem;
+  line-height: 1.75;
+}
+
 /* ==========================================================================
-   Galeria — Editorial Grid com Filtros & Lightbox
+   Galeria + Lightbox
    ========================================================================== */
 .filter-bar {
   display: flex;
@@ -1615,7 +1514,7 @@ p {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.85s var(--ease-ever);
+  transition: transform 0.85s var(--ease-lux);
 }
 
 .gallery-item:hover .gallery-photo img {
@@ -1653,9 +1552,7 @@ p {
   padding: 1.25rem;
 }
 
-.lightbox.is-open {
-  display: flex;
-}
+.lightbox.is-open { display: flex; }
 
 .lightbox-dialog {
   max-width: 900px;
@@ -1721,7 +1618,6 @@ p {
   text-transform: uppercase;
   color: var(--gold-text);
   border: 1px solid var(--gold-border);
-  border-radius: 0;
   background-color: var(--white);
   transition: all var(--transition);
 }
@@ -1733,7 +1629,7 @@ p {
 }
 
 /* ==========================================================================
-   Página Marcações — Zero Overflow Garantido
+   Formulários e Página Marcações (zero overflow lateral)
    ========================================================================== */
 .booking-layout {
   display: grid;
@@ -1748,14 +1644,15 @@ p {
   min-width: 0;
   background-color: var(--white);
   border: 1px solid var(--gold-hairline);
-  padding: 2.75rem;
+  padding: 2.5rem;
+  box-shadow: var(--shadow-card);
   overflow: hidden;
 }
 
 .form-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.35rem;
+  gap: 1.25rem;
   width: 100%;
   min-width: 0;
 }
@@ -1763,14 +1660,12 @@ p {
 .form-group {
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
+  gap: 0.42rem;
   min-width: 0;
   max-width: 100%;
 }
 
-.form-group-full {
-  grid-column: 1 / -1;
-}
+.form-group-full { grid-column: 1 / -1; }
 
 .form-group label {
   font-size: 0.64rem;
@@ -1785,7 +1680,7 @@ p {
   width: 100%;
   max-width: 100%;
   min-width: 0;
-  padding: 0.9rem 0.95rem;
+  padding: 0.88rem 0.95rem;
   border: 1px solid var(--gold-hairline);
   background-color: var(--ivory);
   color: var(--ink);
@@ -1803,7 +1698,7 @@ p {
 }
 
 textarea.form-control {
-  min-height: 112px;
+  min-height: 104px;
   resize: vertical;
 }
 
@@ -1825,7 +1720,7 @@ textarea.form-control {
 }
 
 .summary-list {
-  margin: 1.4rem 0;
+  margin: 1.35rem 0;
   border-top: 1px solid var(--gold-border);
 }
 
@@ -1833,7 +1728,7 @@ textarea.form-control {
   display: flex;
   justify-content: space-between;
   gap: 0.85rem;
-  padding: 0.88rem 0;
+  padding: 0.85rem 0;
   border-bottom: 1px solid var(--gold-hairline);
   font-size: 0.86rem;
 }
@@ -1859,7 +1754,7 @@ textarea.form-control {
   justify-content: space-between;
   align-items: baseline;
   margin-top: 1.15rem;
-  padding-top: 0.85rem;
+  padding-top: 0.8rem;
 }
 
 .summary-total-price {
@@ -1870,7 +1765,7 @@ textarea.form-control {
 
 .confirmation-banner {
   margin-top: 1.75rem;
-  padding: 1.65rem;
+  padding: 1.6rem;
   background-color: var(--ivory);
   border: 1px solid var(--gold);
   display: none;
@@ -1878,9 +1773,7 @@ textarea.form-control {
   overflow-wrap: break-word;
 }
 
-.confirmation-banner.is-visible {
-  display: block;
-}
+.confirmation-banner.is-visible { display: block; }
 
 .confirmation-actions {
   margin-top: 1.25rem;
@@ -1892,7 +1785,7 @@ textarea.form-control {
 .contact-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2rem;
+  gap: 1.85rem;
 }
 
 .contact-block {
@@ -1903,7 +1796,7 @@ textarea.form-control {
 }
 
 /* ==========================================================================
-   Rodapé Editorial com Wordmark Monumental + Cortina Final (Ever)
+   Rodapé Dourado Antigo com Logo Oficial CD em Medalhão Branco
    ========================================================================== */
 .site-footer {
   background-color: var(--gold-deep);
@@ -1914,10 +1807,48 @@ textarea.form-control {
 
 .footer-top-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 3rem;
-  padding-bottom: 3.5rem;
+  grid-template-columns: 1.35fr 0.85fr 1fr 1fr;
+  gap: 2.75rem;
+  padding-bottom: 3rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.footer-logo-img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.footer-brand-name {
+  font-family: var(--font-display);
+  font-size: 1.38rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--white);
+  display: block;
+}
+
+.footer-brand-sub {
+  font-size: 0.54rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--champagne);
+  display: block;
+  margin-top: 0.3rem;
+}
+
+.site-footer p {
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 0.86rem;
+  max-width: 280px;
 }
 
 .footer-heading {
@@ -1927,17 +1858,16 @@ textarea.form-control {
   letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--champagne);
-  margin-bottom: 1.15rem;
+  margin-bottom: 1.1rem;
 }
 
 .footer-links {
   list-style: none;
   display: grid;
-  gap: 0.6rem;
+  gap: 0.58rem;
 }
 
-.footer-links a,
-.footer-links li {
+.footer-links a, .footer-links li {
   font-size: 0.86rem;
   color: rgba(255, 255, 255, 0.88);
   overflow-wrap: break-word;
@@ -1949,80 +1879,24 @@ textarea.form-control {
   text-underline-offset: 4px;
 }
 
-.footer-wordmark-row {
-  padding: 2.75rem 0 1rem;
+.footer-bottom {
+  padding-top: 1.75rem;
   display: flex;
   justify-content: space-between;
-  align-items: flex-end;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 1.5rem;
-}
-
-.footer-mega-wordmark {
-  font-family: var(--font-display);
-  font-size: clamp(2.1rem, 6.2vw, 5.2rem);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--white);
-  line-height: 0.95;
-}
-
-.footer-meta {
+  gap: 0.75rem 1.5rem;
   font-size: 0.66rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(255, 255, 255, 0.82);
 }
 
-.final-curtain {
-  position: relative;
-  height: 280px;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-}
-
-.final-curtain img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: sepia(0.2);
-  transition: transform 1.2s var(--ease-ever);
-}
-
-.final-curtain:hover img {
-  transform: scale(1.04);
-}
-
-.final-curtain::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-color: rgba(74, 54, 16, 0.52);
-}
-
-.final-curtain-content {
-  position: relative;
-  z-index: 2;
-  color: var(--white);
-  padding: 0 1.5rem;
-}
-
-.final-curtain-content h2 {
-  color: var(--white);
-  font-size: clamp(1.65rem, 3.4vw, 2.75rem);
-  margin-bottom: 1.15rem;
-}
-
-/* Reveal suave */
+/* Animações suaves (blur-to-sharp + reveal) */
 .reveal {
   opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.75s var(--ease-ever), transform 0.75s var(--ease-ever);
+  transform: translateY(18px);
+  transition: opacity 0.75s var(--ease-lux), transform 0.75s var(--ease-lux);
 }
 
 .reveal.is-visible {
@@ -2030,58 +1904,67 @@ textarea.form-control {
   transform: translateY(0);
 }
 
+.blur-reveal {
+  opacity: 0;
+  filter: blur(7px);
+  transform: translateY(16px);
+  transition: opacity 0.85s var(--ease-lux), filter 0.85s var(--ease-lux), transform 0.85s var(--ease-lux);
+}
+
+.blur-reveal.is-visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .ever-preloader { display: none; }
   .reveal, .blur-reveal {
     opacity: 1;
     filter: none;
     transform: none;
     transition: none;
   }
-  .giant-marquee-track, .scroll-cue::after {
+  .hero-salon-bg, .marquee-track {
     animation: none;
   }
   html { scroll-behavior: auto; }
 }
 
 /* ==========================================================================
-   Responsividade rigorosa (maxScrollLeft = 0 em todos os ecrãs)
+   Responsividade rigorosa (maxScrollLeft = 0 em qualquer ecrã)
    ========================================================================== */
+@media (max-width: 1120px) {
+  .signature-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 1024px) {
-  .hotspot-layout,
-  .endless-split,
-  .faq-split,
-  .ever-directory-layout,
+  .main-nav {
+    display: none;
+  }
+
+  .category-cards-grid,
+  .values-grid,
+  .testimonials-grid,
+  .gallery-grid,
+  .contact-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .split-editorial,
+  .quick-booking-grid,
+  .ever-directory-layout,
+  .faq-split,
   .booking-layout {
     grid-template-columns: minmax(0, 1fr);
     gap: 2.75rem;
   }
 
-  .faq-side,
   .ever-sticky-preview,
+  .faq-side,
   .booking-summary {
     position: static;
-  }
-
-  .endless-copy {
-    padding: 4rem 2rem;
-  }
-
-  .endless-media {
-    min-height: 360px;
-    border-left: none;
-    border-top: 1px solid var(--gold-hairline);
-  }
-
-  .collage-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 2rem;
-  }
-
-  .collage-col {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem;
   }
 
   .menu-overlay-body {
@@ -2089,9 +1972,6 @@ textarea.form-control {
     gap: 3rem;
   }
 
-  .values-grid,
-  .gallery-grid,
-  .contact-grid,
   .footer-top-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -2099,52 +1979,34 @@ textarea.form-control {
 
 @media (max-width: 720px) {
   :root {
-    --header-height: 66px;
+    --header-height: 70px;
     --space-2xl: 4.25rem;
   }
 
-  .container {
-    padding: 0 1.25rem;
+  .container { padding: 0 1.25rem; }
+
+  .topbar-group.hide-mobile { display: none; }
+  .topbar-inner { justify-content: center; text-align: center; }
+
+  .brand-logo-img { width: 40px; height: 40px; }
+  .brand-name { font-size: 1.12rem; letter-spacing: 0.12em; }
+  .brand-sub { font-size: 0.48rem; letter-spacing: 0.18em; }
+  .nav-cta { display: none; }
+
+  .hero-salon { min-height: 520px; }
+  .hero-logo-crest { width: 68px; height: 68px; }
+  .hero-salon-content { padding: 3.5rem 1.25rem; }
+
+  .section-header-split {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
-  .header-grid {
-    padding: 0 1.25rem;
-  }
-
-  .header-brand {
-    font-size: 1.05rem;
-    letter-spacing: 0.16em;
-  }
-
-  .header-cta {
-    display: none;
-  }
-
-  .hero-ever-scroll {
-    height: 155vh;
-    min-height: 920px;
-  }
-
-  .collage-section {
-    padding: 4.5rem 0;
-  }
-
-  .ever-dir-desc,
-  .ever-dir-meta {
-    padding-left: 0;
-  }
-
-  .ever-dir-top {
-    grid-template-columns: 44px 1fr;
-  }
-
-  .ever-dir-tag {
-    grid-column: 2;
-    justify-self: start;
-  }
-
+  .category-cards-grid,
+  .signature-cards-grid,
   .values-grid,
   .team-grid,
+  .testimonials-grid,
   .gallery-grid,
   .contact-grid,
   .form-grid,
@@ -2152,30 +2014,14 @@ textarea.form-control {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .glow-card {
-    padding: 2.75rem 1.5rem;
-  }
+  .ever-dir-desc, .ever-dir-meta { padding-left: 0; }
+  .ever-dir-top { grid-template-columns: 44px 1fr; }
+  .ever-dir-tag { grid-column: 2; justify-self: start; }
 
-  .hotspot-card,
-  .booking-card,
-  .booking-summary {
-    padding: 1.65rem 1.25rem;
-  }
+  .booking-card, .booking-summary { padding: 1.5rem 1.25rem; }
 
-  .overlay-dir-row a {
-    grid-template-columns: 42px 1fr;
-  }
+  .overlay-dir-row a { grid-template-columns: 42px 1fr; }
+  .overlay-dir-cat { grid-column: 2; }
 
-  .overlay-dir-cat {
-    grid-column: 2;
-  }
-
-  .footer-wordmark-row {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .final-curtain {
-    height: 220px;
-  }
+  .footer-bottom { flex-direction: column; align-items: flex-start; }
 }

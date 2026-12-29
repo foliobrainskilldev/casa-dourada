@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nossos Serviços — Casa Dourada · Maputo</title>
   <meta name="description" content="Descubra o diretório de serviços da Casa Dourada em Maputo: cabelo, rosto, olhar, bem-estar, unhas e maquilhagem para eventos.">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Marcellus&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -14,23 +17,37 @@
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <a href="#conteudo-principal" class="skip-link">Saltar para o conteúdo</a>
 
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-group hide-mobile"><span>Av. Julius Nyerere, 1140 · Polana Cimento, Maputo</span></div>
+      <div class="topbar-group"><span>Ter–Sáb 08:30–19:00 · Dom 10:00–16:00</span><a href="tel:+258843120890">+258 84 312 0890</a></div>
+    </div>
+  </div>
+
   <header class="site-header" id="siteHeader">
-    <div class="header-grid">
-      <div class="header-left">
-        <button type="button" class="header-btn" id="menuOpenBtn" aria-expanded="false" aria-controls="menuOverlay">Menu</button>
-      </div>
-      <a href="index.html" class="header-brand">Casa Dourada</a>
-      <div class="header-right">
-        <a href="marcacoes.html" class="header-cta">Marcações</a>
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="Casa Dourada — Página inicial">
+        <img src="assets/images/logo-cd.png" alt="Logo Casa Dourada" class="brand-logo-img">
+        <span class="brand-text"><span class="brand-name">Casa Dourada</span><span class="brand-sub">Ateliê de Beleza · Maputo</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="index.html" class="nav-link">Início</a>
+        <a href="servicos.html" class="nav-link active" aria-current="page">Serviços</a>
+        <a href="sobre.html" class="nav-link">Sobre</a>
+        <a href="galeria.html" class="nav-link">Galeria</a>
+        <a href="marcacoes.html" class="nav-link">Marcações</a>
+      </nav>
+      <div class="header-actions-group">
+        <a href="marcacoes.html" class="nav-cta">Reservar</a>
+        <button type="button" class="menu-open-btn" id="menuOpenBtn" aria-expanded="false" aria-controls="menuOverlay">Menu</button>
       </div>
     </div>
   </header>
 
   <div class="menu-overlay" id="menuOverlay" role="dialog" aria-modal="true" aria-label="Menu de navegação" aria-hidden="true">
     <div class="menu-overlay-top">
-      <button type="button" class="menu-overlay-close" id="menuCloseBtn">Fechar</button>
-      <span class="menu-overlay-brand">Casa Dourada</span>
-      <a href="marcacoes.html" class="menu-overlay-close">Reservar</a>
+      <a href="index.html" class="menu-overlay-logo"><img src="assets/images/logo-cd-badge.png" alt="Logo Casa Dourada"><span class="menu-overlay-brand">Casa Dourada</span></a>
+      <button type="button" class="menu-overlay-btn" id="menuCloseBtn">Fechar</button>
     </div>
     <div class="menu-overlay-body">
       <div>
@@ -85,13 +102,10 @@
       <button type="button" class="filter-btn" data-service-filter="acabamento" role="tab" aria-selected="false">Mãos, Pés e Maquilhagem</button>
     </div>
 
-    <!-- Diretório 50/50 com imagem sticky dinâmica (inspirado em ever.co.id/services) -->
     <section class="section">
       <div class="container ever-directory-layout">
         <aside class="ever-sticky-preview reveal" aria-label="Pré-visualização do serviço">
-          <div class="ever-preview-frame">
-            <img src="assets/images/service-braids.jpg" alt="Tranças e Penteados na Casa Dourada" id="everPreviewImg">
-          </div>
+          <div class="ever-preview-frame"><img src="assets/images/service-braids.jpg" alt="Tranças e Penteados na Casa Dourada" id="everPreviewImg"></div>
           <div class="ever-preview-meta">
             <span class="ever-preview-title" id="everPreviewTitle">Tranças e Penteados</span>
             <span class="ever-preview-price" id="everPreviewPrice">Desde 2 800 MT</span>
@@ -104,55 +118,46 @@
             <p class="ever-dir-desc">Estilos protetores executados com leveza para respeitar a saúde da raiz. Inclui box braids finas, tranças knotless, cornrows geométricas e apanhados de cerimónia.</p>
             <div class="ever-dir-meta"><span class="ever-dir-info">Desde 2 800 MT · 150 a 240 min</span><a href="marcacoes.html?servico=trancas-penteados" class="text-link">Marcar serviço</a></div>
           </article>
-
           <article class="ever-dir-item" id="corte-hidratacao" data-pillar="cabelo" data-image="assets/images/service-haircare.jpg" data-title="Corte e Hidratação Capilar" data-price="Desde 1 900 MT">
             <div class="ever-dir-top"><span class="ever-dir-num">002</span><h2 class="ever-dir-name">Corte e Hidratação Capilar</h2><span class="ever-dir-tag">Cabelo</span></div>
             <p class="ever-dir-desc">Diagnóstico personalizado, corte estrutural adaptado à textura natural dos fios e nutrição térmica profunda com óleos botânicos africanos de marula e baobá.</p>
             <div class="ever-dir-meta"><span class="ever-dir-info">Desde 1 900 MT · 90 min</span><a href="marcacoes.html?servico=corte-hidratacao" class="text-link">Marcar serviço</a></div>
           </article>
-
           <article class="ever-dir-item" id="coloracao-mechas" data-pillar="cabelo" data-image="assets/images/service-color.jpg" data-title="Coloração e Mechas Luminosas" data-price="Desde 3 600 MT">
             <div class="ever-dir-top"><span class="ever-dir-num">003</span><h2 class="ever-dir-name">Coloração e Mechas Luminosas</h2><span class="ever-dir-tag">Cabelo</span></div>
             <p class="ever-dir-desc">Cor multidimensional inspirada na luz quente do fim de tarde: balayage em mel e caramelo, cobertura uniforme de raiz e banho selante de brilho dourado.</p>
             <div class="ever-dir-meta"><span class="ever-dir-info">Desde 3 600 MT · 150 min</span><a href="marcacoes.html?servico=coloracao-mechas" class="text-link">Marcar serviço</a></div>
           </article>
-
           <article class="ever-dir-item" id="escova-definicao" data-pillar="cabelo" data-image="assets/images/service-blowout.jpg" data-title="Escova Modelada e Definição" data-price="Desde 1 200 MT">
             <div class="ever-dir-top"><span class="ever-dir-num">004</span><h2 class="ever-dir-name">Escova Modelada e Definição</h2><span class="ever-dir-tag">Cabelo</span></div>
             <p class="ever-dir-desc">Acabamento leve, brilhante e resistente à humidade costeira. Escolha entre escova polida, silk press suave ou definição natural de cachos com difusor.</p>
             <div class="ever-dir-meta"><span class="ever-dir-info">Desde 1 200 MT · 60 min</span><a href="marcacoes.html?servico=escova-definicao" class="text-link">Marcar serviço</a></div>
           </article>
-
           <article class="ever-dir-item" id="tratamento-facial" data-pillar="rosto" data-image="assets/images/service-facial.jpg" data-title="Tratamento Facial Luminoso" data-price="Desde 2 400 MT">
             <div class="ever-dir-top"><span class="ever-dir-num">005</span><h2 class="ever-dir-name">Tratamento Facial Luminoso</h2><span class="ever-dir-tag">Rosto</span></div>
             <p class="ever-dir-desc">Limpeza botânica dupla, esfoliação enzimática suave, máscara iluminadora rica em antioxidantes e drenagem linfática facial para peles expostas ao sol de Maputo.</p>
             <div class="ever-dir-meta"><span class="ever-dir-info">Desde 2 400 MT · 75 min</span><a href="marcacoes.html?servico=tratamento-facial" class="text-link">Marcar serviço</a></div>
           </article>
-
           <article class="ever-dir-item" id="sobrancelhas-pestanas" data-pillar="rosto" data-image="assets/images/service-brows.jpg" data-title="Design de Sobrancelhas e Pestanas" data-price="Desde 1 100 MT">
             <div class="ever-dir-top"><span class="ever-dir-num">006</span><h2 class="ever-dir-name">Design de Sobrancelhas e Pestanas</h2><span class="ever-dir-tag">Olhar</span></div>
             <p class="ever-dir-desc">Mapeamento delicado respeitando o arco natural do rosto, remoção precisa com pinça ou linha fina, henna suave opcional e lifting natural de pestanas.</p>
             <div class="ever-dir-meta"><span class="ever-dir-info">Desde 1 100 MT · 45 min</span><a href="marcacoes.html?servico=sobrancelhas-pestanas" class="text-link">Marcar serviço</a></div>
           </article>
-
           <article class="ever-dir-item" id="massagem-couro-cabeludo" data-pillar="rosto" data-image="assets/images/service-scalp-spa.jpg" data-title="Massagem de Couro Cabeludo" data-price="Desde 1 800 MT">
             <div class="ever-dir-top"><span class="ever-dir-num">007</span><h2 class="ever-dir-name">Massagem de Couro Cabeludo</h2><span class="ever-dir-tag">Bem-Estar</span></div>
             <p class="ever-dir-desc">Ritual inspirado em head spa para aliviar tensões e nutrir a raiz em silêncio absoluto, com óleos mornos de marula e alecrim, vapor aromático e drenagem cervical.</p>
             <div class="ever-dir-meta"><span class="ever-dir-info">Desde 1 800 MT · 60 min</span><a href="marcacoes.html?servico=massagem-couro-cabeludo" class="text-link">Marcar serviço</a></div>
           </article>
-
           <article class="ever-dir-item" id="depilacao-cera" data-pillar="rosto" data-image="assets/images/service-waxing.jpg" data-title="Depilação com Cera Morna" data-price="Desde 1 300 MT">
             <div class="ever-dir-top"><span class="ever-dir-num">008</span><h2 class="ever-dir-name">Depilação com Cera Morna</h2><span class="ever-dir-tag">Estética</span></div>
             <p class="ever-dir-desc">Procedimento higiénico e delicado em cabina privada, com cera hipoalergénica de baixa temperatura enriquecida com mel e camomila para rosto ou corpo.</p>
             <div class="ever-dir-meta"><span class="ever-dir-info">Desde 1 300 MT · 45 min</span><a href="marcacoes.html?servico=depilacao-cera" class="text-link">Marcar serviço</a></div>
           </article>
-
           <article class="ever-dir-item" id="manicure-pedicure" data-pillar="acabamento" data-image="assets/images/service-nails.jpg" data-title="Manicure e Pedicure Dourada" data-price="Desde 1 500 MT">
             <div class="ever-dir-top"><span class="ever-dir-num">009</span><h2 class="ever-dir-name">Manicure e Pedicure Dourada</h2><span class="ever-dir-tag">Unhas</span></div>
             <p class="ever-dir-desc">Modelagem natural, cuidado rigoroso de cutículas, esfoliação fina, manteiga de karité morna e esmaltação clássica ou em gel em tons marfim, nude e dourado.</p>
             <div class="ever-dir-meta"><span class="ever-dir-info">Desde 1 500 MT · 90 min</span><a href="marcacoes.html?servico=manicure-pedicure" class="text-link">Marcar serviço</a></div>
           </article>
-
           <article class="ever-dir-item" id="maquilhagem-eventos" data-pillar="acabamento" data-image="assets/images/service-makeup.jpg" data-title="Maquilhagem para Eventos" data-price="Desde 3 200 MT">
             <div class="ever-dir-top"><span class="ever-dir-num">010</span><h2 class="ever-dir-name">Maquilhagem para Eventos</h2><span class="ever-dir-tag">Maquilhagem</span></div>
             <p class="ever-dir-desc">Pele luminosa e fiel ao seu subtom natural, formulada para resistir às temperaturas quentes e fotografar com suavidade em casamentos, lobolo, formaturas e galas.</p>
@@ -164,17 +169,14 @@
 
     <section class="section section-ivory">
       <div class="container">
-        <div class="blur-reveal" style="text-align: center; max-width: 640px; margin: 0 auto 3rem;">
+        <div class="section-header-center blur-reveal">
           <span class="eyebrow">Referência</span>
           <h2>Tabela de <em>Valores</em></h2>
           <p>Os preços finais podem variar conforme o comprimento do cabelo, extensões ou personalizações confirmadas em consulta.</p>
         </div>
-
         <div class="menu-table-wrap reveal">
           <table class="menu-table">
-            <thead>
-              <tr><th scope="col">N.º</th><th scope="col">Serviço</th><th scope="col">Duração</th><th scope="col">Especialista</th><th scope="col">Desde</th></tr>
-            </thead>
+            <thead><tr><th scope="col">N.º</th><th scope="col">Serviço</th><th scope="col">Duração</th><th scope="col">Especialista</th><th scope="col">Desde</th></tr></thead>
             <tbody>
               <tr><td>001</td><td class="col-name">Tranças e Penteados</td><td>150 a 240 min</td><td>Nádia Mucavele</td><td class="col-price">2 800 MT</td></tr>
               <tr><td>002</td><td class="col-name">Corte e Hidratação Capilar</td><td>90 min</td><td>Nádia Mucavele</td><td class="col-price">1 900 MT</td></tr>
@@ -197,47 +199,16 @@
     <div class="container">
       <div class="footer-top-grid">
         <div>
-          <h3 class="footer-heading">Páginas</h3>
-          <ul class="footer-links">
-            <li><a href="index.html">Início</a></li>
-            <li><a href="servicos.html">Serviços</a></li>
-            <li><a href="sobre.html">Sobre</a></li>
-            <li><a href="galeria.html">Galeria</a></li>
-            <li><a href="marcacoes.html">Marcações</a></li>
-          </ul>
+          <a href="index.html" class="footer-brand"><img src="assets/images/logo-cd-badge.png" alt="Logo Casa Dourada" class="footer-logo-img"><span><span class="footer-brand-name">Casa Dourada</span><span class="footer-brand-sub">Ateliê de Beleza · Maputo</span></span></a>
+          <p>Salão de beleza feminino dedicado ao cuidado consciente, à calma e à hospitalidade em Moçambique.</p>
         </div>
-        <div>
-          <h3 class="footer-heading">Horário</h3>
-          <ul class="footer-links">
-            <li>Terça a Sábado: 08:30 – 19:00</li>
-            <li>Domingo: 10:00 – 16:00</li>
-            <li>Segunda-feira: Encerrado</li>
-          </ul>
-        </div>
-        <div>
-          <h3 class="footer-heading">Contacto</h3>
-          <ul class="footer-links">
-            <li>Av. Julius Nyerere, 1140</li>
-            <li>Polana Cimento, Maputo</li>
-            <li>+258 84 312 0890</li>
-            <li>reservas@casadourada.co.mz</li>
-          </ul>
-        </div>
+        <div><h3 class="footer-heading">Páginas</h3><ul class="footer-links"><li><a href="index.html">Início</a></li><li><a href="servicos.html">Serviços</a></li><li><a href="sobre.html">Sobre</a></li><li><a href="galeria.html">Galeria</a></li><li><a href="marcacoes.html">Marcações</a></li></ul></div>
+        <div><h3 class="footer-heading">Horário</h3><ul class="footer-links"><li>Terça a Sábado: 08:30 – 19:00</li><li>Domingo: 10:00 – 16:00</li><li>Segunda-feira: Encerrado</li></ul></div>
+        <div><h3 class="footer-heading">Contacto</h3><ul class="footer-links"><li>Av. Julius Nyerere, 1140</li><li>Polana Cimento, Maputo</li><li>+258 84 312 0890</li><li>reservas@casadourada.co.mz</li></ul></div>
       </div>
-      <div class="footer-wordmark-row">
-        <span class="footer-mega-wordmark">Casa Dourada</span>
-        <span class="footer-meta">Maputo, Moçambique · 2026</span>
-      </div>
+      <div class="footer-bottom"><span>Casa Dourada · Maputo, Moçambique</span><span>Todos os direitos reservados · 2026</span></div>
     </div>
   </footer>
-
-  <a href="marcacoes.html" class="final-curtain">
-    <img src="assets/images/service-makeup.jpg" alt="Agendar na Casa Dourada">
-    <div class="final-curtain-content">
-      <h2>Reserve o seu próximo ritual</h2>
-      <span class="btn btn-white"><span>Fazer Marcação</span></span>
-    </div>
-  </a>
 
   <script src="assets/js/main.js"></script>
 </body>

@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sobre — Casa Dourada · Maputo</title>
   <meta name="description" content="Conheça a história, a filosofia, a equipa e as perguntas frequentes da Casa Dourada em Maputo, Moçambique.">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Marcellus&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -14,23 +17,37 @@
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <a href="#conteudo-principal" class="skip-link">Saltar para o conteúdo</a>
 
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-group hide-mobile"><span>Av. Julius Nyerere, 1140 · Polana Cimento, Maputo</span></div>
+      <div class="topbar-group"><span>Ter–Sáb 08:30–19:00 · Dom 10:00–16:00</span><a href="tel:+258843120890">+258 84 312 0890</a></div>
+    </div>
+  </div>
+
   <header class="site-header" id="siteHeader">
-    <div class="header-grid">
-      <div class="header-left">
-        <button type="button" class="header-btn" id="menuOpenBtn" aria-expanded="false" aria-controls="menuOverlay">Menu</button>
-      </div>
-      <a href="index.html" class="header-brand">Casa Dourada</a>
-      <div class="header-right">
-        <a href="marcacoes.html" class="header-cta">Marcações</a>
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="Casa Dourada — Página inicial">
+        <img src="assets/images/logo-cd.png" alt="Logo Casa Dourada" class="brand-logo-img">
+        <span class="brand-text"><span class="brand-name">Casa Dourada</span><span class="brand-sub">Ateliê de Beleza · Maputo</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="index.html" class="nav-link">Início</a>
+        <a href="servicos.html" class="nav-link">Serviços</a>
+        <a href="sobre.html" class="nav-link active" aria-current="page">Sobre</a>
+        <a href="galeria.html" class="nav-link">Galeria</a>
+        <a href="marcacoes.html" class="nav-link">Marcações</a>
+      </nav>
+      <div class="header-actions-group">
+        <a href="marcacoes.html" class="nav-cta">Reservar</a>
+        <button type="button" class="menu-open-btn" id="menuOpenBtn" aria-expanded="false" aria-controls="menuOverlay">Menu</button>
       </div>
     </div>
   </header>
 
   <div class="menu-overlay" id="menuOverlay" role="dialog" aria-modal="true" aria-label="Menu de navegação" aria-hidden="true">
     <div class="menu-overlay-top">
-      <button type="button" class="menu-overlay-close" id="menuCloseBtn">Fechar</button>
-      <span class="menu-overlay-brand">Casa Dourada</span>
-      <a href="marcacoes.html" class="menu-overlay-close">Reservar</a>
+      <a href="index.html" class="menu-overlay-logo"><img src="assets/images/logo-cd-badge.png" alt="Logo Casa Dourada"><span class="menu-overlay-brand">Casa Dourada</span></a>
+      <button type="button" class="menu-overlay-btn" id="menuCloseBtn">Fechar</button>
     </div>
     <div class="menu-overlay-body">
       <div>
@@ -79,30 +96,22 @@
     </section>
 
     <section class="section">
-      <div class="container split-editorial reveal">
-        <div class="sharp-frame">
-          <img src="assets/images/portrait-atelier.jpg" alt="Nádia Mucavele, fundadora da Casa Dourada, no salão branco e dourado em Maputo">
-        </div>
+      <div class="container split-editorial">
+        <div class="sharp-frame reveal"><img src="assets/images/portrait-atelier.jpg" alt="Nádia Mucavele, fundadora da Casa Dourada"></div>
         <div class="blur-reveal">
           <span class="eyebrow">Origem</span>
           <h2>Calma, técnica e <em>respeito</em> por cada identidade.</h2>
           <div class="gold-divider"></div>
           <p class="lead">Quando Nádia Mucavele abriu as primeiras cadeiras na Avenida Julius Nyerere, tinha uma convicção clara: cuidar de si não deveria ser apressado nem ruidoso.</p>
           <p style="margin-top: 1.15rem;">Hoje, a nossa equipa acompanha uma carta completa de cuidados de cabelo, rosto, olhar, bem-estar, unhas e maquilhagem — preservando sempre o mesmo acolhimento intimista e a luz calma de Maputo.</p>
-          <div class="signature-block">
-            <p class="signature-name">Nádia Mucavele</p>
-            <p class="signature-role">Fundadora e Diretora Artística</p>
-          </div>
+          <div class="signature-block"><p class="signature-name">Nádia Mucavele</p><p class="signature-role">Fundadora e Diretora Artística</p></div>
         </div>
       </div>
     </section>
 
     <section class="section section-ivory">
       <div class="container">
-        <div class="blur-reveal" style="text-align: center; margin-bottom: 3rem;">
-          <span class="eyebrow">Princípios</span>
-          <h2>Os Nossos <em>Pilares</em></h2>
-        </div>
+        <div class="section-header-center blur-reveal"><span class="eyebrow">Princípios</span><h2>Os Nossos <em>Pilares</em></h2></div>
         <div class="values-grid">
           <article class="value-item reveal"><span class="value-index">001</span><h3>Beleza Respeitosa</h3><p>Valorizamos a textura real do cabelo e o tom autêntico da pele. Realçamos a harmonia que já existe sem recorrer a excessos.</p></article>
           <article class="value-item reveal"><span class="value-index">002</span><h3>Ingredientes Selecionados</h3><p>Preferimos fórmulas suaves com óleos botânicos africanos, manteiga de karité e ativos adequados ao clima costeiro de Moçambique.</p></article>
@@ -113,10 +122,7 @@
 
     <section class="section" id="equipa">
       <div class="container">
-        <div class="blur-reveal" style="margin-bottom: 3rem;">
-          <span class="eyebrow">Equipa</span>
-          <h2>Conheça as Nossas <em>Especialistas</em></h2>
-        </div>
+        <div class="section-header-split blur-reveal"><div><span class="eyebrow">Equipa</span><h2>Conheça as Nossas <em>Especialistas</em></h2></div><a href="marcacoes.html" class="text-link">Marcar atendimento</a></div>
         <div class="team-grid">
           <article class="team-card reveal"><span class="team-role">Diretora Artística</span><h3>Nádia Mucavele</h3><p>Mais de doze anos dedicados a tranças sem tensão, cortes estruturais, coloração luminosa e saúde do cabelo natural afro e cacheado.</p><div class="team-specialty"><span>Tranças · Corte · Coloração</span><a href="marcacoes.html?especialista=N%C3%A1dia+Mucavele" class="text-link">Reservar com Nádia</a></div></article>
           <article class="team-card reveal"><span class="team-role">Terapeuta Facial e Capilar</span><h3>Inês Mondlane</h3><p>Formada em estética facial avançada e rituais de head spa, conduz cuidados de luminosidade, sobrancelhas, pestanas e massagem craniana.</p><div class="team-specialty"><span>Facial · Sobrancelhas · Massagem</span><a href="marcacoes.html?especialista=In%C3%AAs+Mondlane" class="text-link">Reservar com Inês</a></div></article>
@@ -127,15 +133,18 @@
     </section>
 
     <section class="section section-champagne">
-      <div class="container">
-        <div class="blur-reveal" style="text-align: center; margin-bottom: 3rem;">
-          <span class="eyebrow">Testemunhos</span>
-          <h2>Notas de <em>Clientes</em></h2>
-        </div>
-        <div class="values-grid">
-          <article class="value-item reveal"><p style="font-family: var(--font-editorial); font-style: italic; font-size: 1.2rem; color: var(--ink); margin-bottom: 1rem;">“Saí do meu dia de lobolo com a pele radiante e a certeza de que cada detalhe foi cuidado com respeito.”</p><span class="eyebrow" style="margin-bottom: 0;">Amélia Tembe · Sommerschield</span></article>
-          <article class="value-item reveal"><p style="font-family: var(--font-editorial); font-style: italic; font-size: 1.2rem; color: var(--ink); margin-bottom: 1rem;">“Primeira vez que fiz tranças knotless sem tensão. A leveza e o acabamento superaram tudo.”</p><span class="eyebrow" style="margin-bottom: 0;">Fátima Mabunda · Polana Cimento</span></article>
-          <article class="value-item reveal"><p style="font-family: var(--font-editorial); font-style: italic; font-size: 1.2rem; color: var(--ink); margin-bottom: 1rem;">“A massagem com óleo morno de marula virou o meu ritual mensal em Maputo.”</p><span class="eyebrow" style="margin-bottom: 0;">Carla Macuácua · Triunfo</span></article>
+      <div class="container faq-split">
+        <aside class="faq-side reveal">
+          <span class="eyebrow">Dúvidas Comuns</span>
+          <h2>Perguntas <em>Frequentes</em></h2>
+          <p>Não encontrou a resposta que procurava? Fale com a nossa receção em Maputo.</p>
+          <a href="marcacoes.html" class="btn btn-gold"><span>Contactar Salão</span></a>
+        </aside>
+        <div class="faq-list reveal">
+          <div class="faq-item"><button type="button" class="faq-trigger" aria-expanded="false"><span>Quais formas de pagamento são aceites?</span><span class="faq-indicator" aria-hidden="true"></span></button><div class="faq-panel"><div class="faq-panel-inner">O pagamento é efetuado no salão após o atendimento. Aceitamos numerário em Meticais (MT), M-Pesa, e-Mola e cartão bancário.</div></div></div>
+          <div class="faq-item"><button type="button" class="faq-trigger" aria-expanded="false"><span>Como preparar o cabelo na primeira visita?</span><span class="faq-indicator" aria-hidden="true"></span></button><div class="faq-panel"><div class="faq-panel-inner">Pode chegar com o cabelo limpo ou solicitar lavagem hidratante no próprio dia. Para coloração e mechas, fazemos uma avaliação prévia antes de iniciar.</div></div></div>
+          <div class="faq-item"><button type="button" class="faq-trigger" aria-expanded="false"><span>Posso combinar mais de um serviço no mesmo dia?</span><span class="faq-indicator" aria-hidden="true"></span></button><div class="faq-panel"><div class="faq-panel-inner">Sim. Basta indicar nas observações da sua marcação e a receção organiza os horários em sequência confortável.</div></div></div>
+          <div class="faq-item"><button type="button" class="faq-trigger" aria-expanded="false"><span>Qual é o prazo para remarcar uma visita?</span><span class="faq-indicator" aria-hidden="true"></span></button><div class="faq-panel"><div class="faq-panel-inner">Pedimos apenas que nos avise com pelo menos 12 horas de antecedência através do número +258 84 312 0890.</div></div></div>
         </div>
       </div>
     </section>
@@ -145,47 +154,16 @@
     <div class="container">
       <div class="footer-top-grid">
         <div>
-          <h3 class="footer-heading">Páginas</h3>
-          <ul class="footer-links">
-            <li><a href="index.html">Início</a></li>
-            <li><a href="servicos.html">Serviços</a></li>
-            <li><a href="sobre.html">Sobre</a></li>
-            <li><a href="galeria.html">Galeria</a></li>
-            <li><a href="marcacoes.html">Marcações</a></li>
-          </ul>
+          <a href="index.html" class="footer-brand"><img src="assets/images/logo-cd-badge.png" alt="Logo Casa Dourada" class="footer-logo-img"><span><span class="footer-brand-name">Casa Dourada</span><span class="footer-brand-sub">Ateliê de Beleza · Maputo</span></span></a>
+          <p>Salão de beleza feminino dedicado ao cuidado consciente, à calma e à hospitalidade em Moçambique.</p>
         </div>
-        <div>
-          <h3 class="footer-heading">Horário</h3>
-          <ul class="footer-links">
-            <li>Terça a Sábado: 08:30 – 19:00</li>
-            <li>Domingo: 10:00 – 16:00</li>
-            <li>Segunda-feira: Encerrado</li>
-          </ul>
-        </div>
-        <div>
-          <h3 class="footer-heading">Contacto</h3>
-          <ul class="footer-links">
-            <li>Av. Julius Nyerere, 1140</li>
-            <li>Polana Cimento, Maputo</li>
-            <li>+258 84 312 0890</li>
-            <li>reservas@casadourada.co.mz</li>
-          </ul>
-        </div>
+        <div><h3 class="footer-heading">Páginas</h3><ul class="footer-links"><li><a href="index.html">Início</a></li><li><a href="servicos.html">Serviços</a></li><li><a href="sobre.html">Sobre</a></li><li><a href="galeria.html">Galeria</a></li><li><a href="marcacoes.html">Marcações</a></li></ul></div>
+        <div><h3 class="footer-heading">Horário</h3><ul class="footer-links"><li>Terça a Sábado: 08:30 – 19:00</li><li>Domingo: 10:00 – 16:00</li><li>Segunda-feira: Encerrado</li></ul></div>
+        <div><h3 class="footer-heading">Contacto</h3><ul class="footer-links"><li>Av. Julius Nyerere, 1140</li><li>Polana Cimento, Maputo</li><li>+258 84 312 0890</li><li>reservas@casadourada.co.mz</li></ul></div>
       </div>
-      <div class="footer-wordmark-row">
-        <span class="footer-mega-wordmark">Casa Dourada</span>
-        <span class="footer-meta">Maputo, Moçambique · 2026</span>
-      </div>
+      <div class="footer-bottom"><span>Casa Dourada · Maputo, Moçambique</span><span>Todos os direitos reservados · 2026</span></div>
     </div>
   </footer>
-
-  <a href="galeria.html" class="final-curtain">
-    <img src="assets/images/hero-salon.jpg" alt="Visitar galeria da Casa Dourada">
-    <div class="final-curtain-content">
-      <h2>Explore o nosso espaço</h2>
-      <span class="btn btn-white"><span>Ver Galeria</span></span>
-    </div>
-  </a>
 
   <script src="assets/js/main.js"></script>
 </body>

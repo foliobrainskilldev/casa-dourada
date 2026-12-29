@@ -734,4 +734,17 @@
       });
     }
   }
+
+  /* ------------------------------------------------------------------------
+     Formulário rápido na página inicial (encaminha para marcacoes.html)
+     ------------------------------------------------------------------------ */
+  const quickForm = document.getElementById("quickBookingForm");
+  if (quickForm) {
+    quickForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      const srv = document.getElementById("quickService");
+      const query = srv && srv.value ? "?servico=" + encodeURIComponent(srv.value) : "";
+      window.location.href = "marcacoes.html" + query;
+    });
+  }
 })();
